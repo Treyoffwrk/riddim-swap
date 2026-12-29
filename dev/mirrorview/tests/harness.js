@@ -20,6 +20,8 @@ async function launch(opts={}){
     const ct=rel.endsWith('.wasm')?'application/wasm':rel.endsWith('.mjs')||rel.endsWith('.js')?'text/javascript':'application/octet-stream';
     r.fulfill({status:200,headers:{'content-type':ct,'access-control-allow-origin':'*'},body:fs.readFileSync(f)})});
   await ctx.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.fulfill({status:200,body:''}));
+  /* the settings all at once, like the old long page (ui_layout_test.js checks the real layout) */
+  await ctx.addInitScript(()=>{if(window.RS_ALLTOOLS===undefined)window.RS_ALLTOOLS=1});
   return {b,ctx};
 }
 module.exports={launch};

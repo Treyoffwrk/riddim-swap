@@ -12,7 +12,7 @@ const [,,HOST,CLIP,SONG]=process.argv;const rec=(n,s,d)=>console.log(s.toUpperCa
 (async()=>{const {b,ctx}=await launch({viewport:{width:402,height:874}});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
  await p.goto(HOST+'#debug');await p.evaluate(()=>{indexedDB.deleteDatabase('riddim-swap');localStorage.clear()});await p.reload();
  await p.setInputFiles('#vidFile',CLIP);await p.waitForTimeout(2000);await p.setInputFiles('#audFile',SONG);await p.waitForTimeout(4000);
- await p.evaluate(()=>{document.getElementById('t-clip').click();document.querySelector('details[data-more="clip"]').open=true});await p.waitForTimeout(600);
+ await p.evaluate(()=>{document.getElementById('t-clip').click();const d=document.querySelector('details[data-more="clip"]');if(d)d.open=true});await p.waitForTimeout(600);
  const show=async id=>{await p.evaluate(id=>{document.getElementById(id).scrollIntoView({block:'end'});window.scrollBy(0,90)},id);await p.waitForTimeout(400)};
  /* where the song is at clip moment t: normal playback's own sum, after a real seek */
  const E=async ts=>{const out=[];for(const t of ts){out.push(await p.evaluate(t=>new Promise(r=>{const R=window.__rs,v=R.v();R.S.segIdx=0;const done=()=>r(+R.expected().toFixed(4));if(Math.abs(v.currentTime-t)<1e-3)return done();v.addEventListener('seeked',done,{once:true});v.currentTime=t}),t))}return out};

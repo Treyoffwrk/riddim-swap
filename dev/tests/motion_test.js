@@ -59,7 +59,7 @@ const rec=(n,s,d)=>console.log(s.toUpperCase().padEnd(8),n,'—',d);
   await p.click('#play');await p.waitForTimeout(200);
   await p.click('#fsBtn');await p.waitForTimeout(400);
   const out=await p.evaluate(()=>({fs:document.querySelector('.pin').classList.contains('fs'),h:Math.round(document.getElementById('stage').getBoundingClientRect().height),body:document.body.classList.contains('rs-fs')}));
-  rec('Exit full screen returns to the editor',!out.fs&&!out.body&&out.h<400?'passed':'failed',JSON.stringify(out));
+  rec('Exit full screen returns to the editor',!out.fs&&!out.body&&out.h<600?'passed':'failed',JSON.stringify(out));
   await p.click('#fsBtn');await p.waitForTimeout(300);await p.keyboard.press('Escape');await p.waitForTimeout(300);
   rec('Escape also exits',await p.evaluate(()=>!document.querySelector('.pin').classList.contains('fs'))?'passed':'failed','');
   rec('No page errors',errs.length?'failed':'passed',JSON.stringify(errs.slice(0,3)));

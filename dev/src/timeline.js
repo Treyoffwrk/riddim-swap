@@ -127,7 +127,7 @@ function piecesOf(n){if(!n)return [];const d=n.dur||0;
   if(!n.pieces||!n.pieces.length)n.pieces=[{s:0,e:d,on:true}];
   else if(d&&Math.abs(n.pieces[n.pieces.length-1].e-d)>0.05)n.pieces[n.pieces.length-1].e=d;
   return n.pieces}
-function cutPush(n){CUT.undo.push({id:n.id,p:JSON.stringify(n.pieces||null)});if(CUT.undo.length>40)CUT.undo.shift();$('#cutUndo').disabled=false}
+function cutPush(n){CUT.undo.push({id:n.id,p:JSON.stringify(n.pieces||null),ci:S.cIn,co:S.cOut});if(CUT.undo.length>40)CUT.undo.shift();$('#cutUndo').disabled=false}
 function pieceAt(n,t){const P=piecesOf(n);for(let i=0;i<P.length;i++)if(t>=P[i].s-1e-6&&t<P[i].e)return i;return P.length-1}
 function cutChanged(){
   const n=srcById(S.cur);
@@ -142,7 +142,7 @@ function cutUI(){
   const ok=!!(n&&S.hasV&&!routineOn()&&n.dur);card.classList.toggle('off',!ok);
   ['cutSplit','cutZoomIn','cutZoomOut'].forEach(id=>$('#'+id).disabled=!ok);
   const P=ok?piecesOf(n):[], sel=CUT.sel!=null&&P[CUT.sel]?P[CUT.sel]:null;
-  const tg=$('#cutToggle');tg.disabled=!sel||(sel.on&&P.filter(p=>p.on).length<=1);tg.textContent=sel&&!sel.on?'Bring this part back':'Cut this part';
+  const tg=$('#cutToggle');tg.disabled=!sel||(sel.on&&P.filter(p=>p.on).length<=1);tg.textContent=sel&&!sel.on?'Bring back':'Cut part';
   tg.classList.toggle('danger',!!sel&&sel.on);
   $('#cutClear').disabled=!P.some(p=>!p.on)&&P.length<=1;
   const rv=$('#cutRev');if(rv){const L=sel?sel.e-sel.s:0;rv.disabled=REV.busy||!sel||!sel.on||L<0.2||L>12;rv.title=!sel?'Split at the start and end of a move, tap that part, then reverse it':L>12?'Pick a part of 12 s or less':'Play this part, then the same part backwards right after it'}
@@ -154,11 +154,13 @@ function initCut(){
   CUT.tl=new TL(cv,{
     len:()=>{const n=srcById(S.cur);return n&&n.dur||v.duration||1},
     hit:(tl,x,y)=>{const n=srcById(S.cur);if(!n)return null;const P=piecesOf(n);
+      /* the yellow ends: where the clip starts and stops */
+      const xa=tl.X(S.cIn),xb=tl.X(clipEnd()),da=Math.abs(x-xa-7),db=Math.abs(x-xb+7);if(Math.min(da,db)<18)return {kind:'handle',i:da<=db?'in':'out'};
       for(let i=1;i<P.length;i++){if(Math.abs(tl.X(P[i].s)-x)<16)return {kind:'handle',i}}
       return {kind:'piece',i:pieceAt(n,tl.T(x))}},
     tap:(t,h)=>{const n=srcById(S.cur);if(!n||!S.hasV)return;if(S.playing)pause();CUT.sel=h&&h.kind==='piece'?h.i:null;v.currentTime=clamp(t,0,(n.dur||t)-0.03);cutUI()},
     handleStart:h=>{const n=srcById(S.cur);cutPush(n);if(S.playing)pause()},
-    handleMove:(h,t)=>{const n=srcById(S.cur),P=piecesOf(n),a=P[h.i-1],b=P[h.i];t=clamp(t,a.s+0.1,b.e-0.1);a.e=b.s=+t.toFixed(3);v.currentTime=t;cutUI()},
+    handleMove:(h,t)=>{if(h.i==='in'){setIn(clamp(t,0,clipEnd()-0.2));cutUI();return}if(h.i==='out'){const d=srcById(S.cur).dur||v.duration;t=clamp(t,S.cIn+0.2,d);S.cOut=t>d-0.04?null:+t.toFixed(3);updateTrim();v.currentTime=Math.min(t,d-0.03);cutUI();return}const n=srcById(S.cur),P=piecesOf(n),a=P[h.i-1],b=P[h.i];t=clamp(t,a.s+0.1,b.e-0.1);a.e=b.s=+t.toFixed(3);v.currentTime=t;cutUI()},
     handleEnd:()=>cutChanged(),
     draw:(x,tl,W,H)=>{
       const n=srcById(S.cur);x.fillStyle='#12151B';x.fillRect(0,0,W,H);if(!n||!n.dur)return;
@@ -175,6 +177,9 @@ function initCut(){
         if(i===CUT.sel){x.strokeStyle=TLC.sel;x.lineWidth=3;tlRound(x,X0+1.5,top+1.5,X1-X0-3,th-3,6);x.stroke()}});
       /* edges you can drag */
       for(let i=1;i<P.length;i++){const X=tl.X(P[i].s);if(X<-10||X>W+10)continue;x.fillStyle='#F3F1EC';x.fillRect(X-1.5,top-2,3,th+4);tlRound(x,X-6,top+th/2-14,12,28,6);x.fill();x.fillStyle='#12151B';x.fillRect(X-2,top+th/2-7,1.5,14);x.fillRect(X+0.5,top+th/2-7,1.5,14)}
+      /* the start and end of the clip: yellow brackets, always inside the strip's own ends */
+      {const Y='#FFD740';x.fillStyle=Y;x.fillRect(a,top-3,b-a,3);x.fillRect(a,bot,b-a,3);
+       for(const [X,s] of [[a,1],[b,-1]]){const L=s>0?X:X-14;if(L>W||L<-14)continue;x.fillStyle=Y;tlRound(x,L,top-3,14,th+6,5);x.fill();x.strokeStyle='#12151B';x.lineWidth=2.2;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(L+7+s*2.5,top+th/2-7);x.lineTo(L+7-s*2.5,top+th/2);x.lineTo(L+7+s*2.5,top+th/2+7);x.stroke()}}
       /* song beats (top) and the dancer's hits (bottom), where they land with these cuts */
       const G=liveGrid(), L=segs();
       if(G){x.fillStyle=TLC.song;let T=0;for(const g of L){const len=segLen(g);for(const bt of G.beats){const o=(bt-S.offset)/S.ar-T;if(o<0||o>len)continue;const X=tl.X(toSrc(g,o));if(X>=0&&X<=W)x.fillRect(X,top-6,1.5,5)}T+=len}}
@@ -186,7 +191,7 @@ function initCut(){
     if(t-p.s<0.1||p.e-t<0.1){recMsg('Move a little away from the last cut first.');return}
     cutPush(n);P.splice(i+1,0,p.rev?{s:+t.toFixed(3),e:p.e,on:p.on,rev:true}:{s:+t.toFixed(3),e:p.e,on:p.on});p.e=+t.toFixed(3);CUT.sel=i+1;cutChanged()});
   $('#cutToggle').addEventListener('click',()=>{const n=srcById(S.cur),P=piecesOf(n),p=P[CUT.sel];if(!p)return;if(p.on&&P.filter(q=>q.on).length<=1)return;cutPush(n);p.on=!p.on;cutChanged()});
-  $('#cutUndo').addEventListener('click',()=>{const u=CUT.undo.pop();if(!u)return;const n=srcById(u.id);if(n)n.pieces=JSON.parse(u.p);CUT.sel=null;$('#cutUndo').disabled=!CUT.undo.length;cutChanged()});
+  $('#cutUndo').addEventListener('click',()=>{const u=CUT.undo.pop();if(!u)return;const n=srcById(u.id);if(n)n.pieces=JSON.parse(u.p);if(n&&n.id===S.cur&&u.ci!=null){S.cOut=u.co;S.cIn=u.ci;updateTrim();syncSong(true)}CUT.sel=null;$('#cutUndo').disabled=!CUT.undo.length;cutChanged()});
   $('#cutClear').addEventListener('click',()=>{const n=srcById(S.cur);if(!n)return;cutPush(n);n.pieces=null;CUT.sel=null;cutChanged()});
   $('#cutRev').addEventListener('click',reversePart);
   $('#cutZoomIn').addEventListener('click',()=>CUT.tl.zoom(1.6));$('#cutZoomOut').addEventListener('click',()=>CUT.tl.zoom(1/1.6));

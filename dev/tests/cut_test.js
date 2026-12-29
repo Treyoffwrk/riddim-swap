@@ -47,7 +47,7 @@ const [,,HOST,CLIP,HITS,SONG,SHOT]=process.argv;const rec=(n,s,d)=>console.log(s
  rec('A recorded take is the kept length',Math.abs(td-(dur-3))<0.4?'passed':'failed',`take ${td.toFixed(2)} s, kept ${(dur-3).toFixed(2)} s`);
  await p.click('#discardBtn').catch(()=>{});
  /* works with the speed graph */
- await p.click('summary >> text=More options');await p.check('#spdOn');await p.click('[data-spd="up"]');await p.waitForTimeout(400);
+ if(await p.locator('details[data-more="clip"] summary').count())await p.click('details[data-more="clip"] summary');await p.check('#spdOn');await p.click('[data-spd="up"]');await p.waitForTimeout(400);
  r=await R();const k=await p.evaluate(()=>window.__rs.segs().every(g=>!!g.k));
  rec('Cuts and the speed graph work together (each kept piece follows the curve)',r.segs.length===2&&k?'passed':'failed',JSON.stringify(r.segs)+' curve on each: '+k);
  await p.uncheck('#spdOn');

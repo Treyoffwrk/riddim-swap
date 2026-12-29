@@ -81,7 +81,7 @@ const [,,HOST,CLIP,SONG,SHOT]=process.argv;const rec=(n,s,d)=>console.log(s.toUp
  const fs=await p.evaluate(()=>{const pin=document.querySelector('.pin'),st=document.getElementById('stage').getBoundingClientRect(),strip=document.getElementById('learnStrip').getBoundingClientRect(),bar=document.getElementById('learnBar');
    const pts=[[0.5,0.25],[0.5,0.5],[0.3,0.4],[0.7,0.4]].map(([x,y])=>document.elementFromPoint(st.left+st.width*x,st.top+st.height*y));const learnHit=pts.filter(e=>e&&(e.closest('#learnStrip')||e.closest('#learnBar'))).length;
    const dk=document.getElementById('dock'),tr=document.querySelector('.pin .transport').getBoundingClientRect(),dr=dk&&!dk.hidden?dk.getBoundingClientRect():null;
-   return {dockClear:!dr||dr.bottom<=tr.top+30,fs:pin.classList.contains('fs'),stripH:Math.round(strip.height),stripTop:Math.round(strip.top),vh:innerHeight,learnHit,barVisible:!!(bar.offsetParent)&&document.elementFromPoint(innerWidth/2,innerHeight*0.6)?.closest('#learnBar')!=null}});
+   return {dockClear:!dr||dr.bottom<=document.getElementById("play").getBoundingClientRect().top+1,fs:pin.classList.contains('fs'),stripH:Math.round(strip.height),stripTop:Math.round(strip.top),vh:innerHeight,learnHit,barVisible:!!(bar.offsetParent)&&document.elementFromPoint(innerWidth/2,innerHeight*0.6)?.closest('#learnBar')!=null}});
  await p.screenshot({path:SHOT+'-fs.png'});
  rec('Full screen: Learn is one slim row at the bottom; the middle of the video is clear',fs.dockClear&&fs.fs&&fs.stripH<=40&&fs.stripTop>fs.vh*0.7&&fs.learnHit===0&&!fs.barVisible?'passed':'failed',JSON.stringify(fs));
  await p.keyboard.press('Escape');await p.evaluate(()=>{if(document.querySelector('.pin.fs'))document.getElementById('fsBtn').click()});await p.waitForTimeout(400);

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script>window.RS_BUILD='rs-4bf37a1965'</script>
+<script>window.RS_BUILD='rs-b200d22e58'</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Riddim Swap</title>
@@ -390,7 +390,7 @@ html{-webkit-tap-highlight-color:transparent;overscroll-behavior-x:none}
 .field.both .nudges{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.field.both .nudges .btn{padding-left:0;padding-right:0;min-width:0}
 #audName.loading{color:var(--dance);animation:rsPulse 1.2s ease-in-out infinite}
 @keyframes rsPulse{50%{opacity:.45}}
-.mirbtn{right:60px}.mirbtn[aria-pressed="true"]{background:var(--dance);color:#0E1014;border-color:var(--dance)}
+.mirbtn[aria-pressed="true"]{background:var(--dance);color:#0E1014;border-color:var(--dance)}
 .stage.mirr video{transform:scaleX(-1)}
 .fsbtn svg{width:20px;height:20px}
 .fsbtn .ico-exit{display:none}
@@ -401,8 +401,8 @@ html{-webkit-tap-highlight-color:transparent;overscroll-behavior-x:none}
 .pin.fs .stage{flex:1 1 auto;height:auto!important;aspect-ratio:auto!important;border-radius:0!important;max-height:none}
 .pin.fs .transport{position:absolute;left:0;right:0;bottom:0;z-index:7;padding:28px 16px calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,rgba(0,0,0,.85));transition:opacity .35s var(--spring),transform .35s var(--spring)}
 .pin.fs .transport .recrow,.pin.fs #recMsg{display:none!important}
-.pin.fs .dock{bottom:96px}
-.pin.fs.idle .transport,.pin.fs.idle .fsbtn,.pin.fs.idle .dock{opacity:0;pointer-events:none}
+.pin.fs .viewrow{order:-1}
+.pin.fs.idle .transport,.pin.fs.idle .fsbtn,.pin.fs.idle .viewrow{opacity:0;pointer-events:none}
 .pin.fs.idle .transport{transform:translateY(12px)}
 .pin.fs.idle{cursor:none}
 body.rs-fs{overflow:hidden}
@@ -574,7 +574,7 @@ details.more .field{margin-top:8px}
 .pin.fs .learnstrip{margin-top:6px}.pin.fs .lswhat{color:#F3F1EC}
 .pin.fs .lncount i{background:rgba(255,255,255,.12);color:rgba(243,241,236,.7)}.pin.fs .lncount i.on{background:var(--song-hot,var(--dance));color:#0E1014}
 .pin.fs .lsbtn{background:rgba(255,255,255,.12);border-color:transparent;color:#F3F1EC}
-.pin.fs.learning .dock{bottom:134px}
+
 
 /* Snip: Start from / Finish here in the player (and in full screen) */
 .snipstrip{display:flex;align-items:center;gap:6px;min-width:0}
@@ -801,7 +801,7 @@ details.more .field{margin-top:8px}
 .mcard .mcn{position:absolute;left:5px;top:3px;font:800 12px Figtree,system-ui,sans-serif;color:#cfd3dc;text-shadow:0 1px 2px #000}
 .mcard.on{border-color:#FFD740;transform:translateY(-3px)}
 .mcard:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.cardsbtn{right:112px}.cardsbtn[aria-pressed="true"]{background:#FFD740;color:#0E1014;border-color:#FFD740}
+.cardsbtn[aria-pressed="true"]{background:#FFD740;color:#0E1014;border-color:#FFD740}
 .cardcv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
 .cardshow{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 2px}
 .cardlane{display:block;width:100%;height:108px;margin:6px 0 2px;border-radius:12px;background:rgba(255,255,255,.03);cursor:pointer;touch-action:manipulation}
@@ -809,6 +809,77 @@ details.more .field{margin-top:8px}
 .cardlane.ov{position:absolute;margin:0;z-index:6;background:rgba(14,16,20,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 4px 14px rgba(0,0,0,.45)}
 .cardlane.ovfs{z-index:8;transition:top .35s var(--spring,ease-out)}
 .cardlane[hidden]{display:none}
+
+/* ======== the screen: watch, or edit one tool at a time (src/shell.js) ======== */
+/* what the video shows: a row of switches under it */
+.viewrow{display:flex;gap:6px;align-items:stretch;min-width:0}
+.viewrow .dock{position:static;display:flex;flex:4 1 0;gap:6px;flex-wrap:nowrap;min-width:0;pointer-events:auto}
+.viewrow .dock>button,.viewrow .vbtn{flex:1 1 0;min-width:0;min-height:48px;padding:5px 2px 4px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 12px/1.1 var(--f-body);cursor:pointer;-webkit-backdrop-filter:none;backdrop-filter:none}
+.viewrow .dock>button[aria-pressed="true"]{background:var(--dance);border-color:var(--dance);color:#0E1014}
+.viewrow .dock>button.hips[aria-pressed="true"]{background:var(--hips);border-color:var(--hips)}
+.viewrow .dock>button.cut[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.viewrow .dock>button.grp[aria-pressed="true"]{background:var(--ok);border-color:var(--ok)}
+.viewrow button svg{width:20px;height:20px;flex:none}
+.viewrow button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.viewrow .vbtn[aria-pressed="true"]{background:#FFD740;border-color:#FFD740;color:#0E1014}
+.viewrow .mirbtn[aria-pressed="true"]{background:var(--dance);border-color:var(--dance)}
+.viewrow .dock[hidden]~.vbtn{flex:0 0 72px}
+.pin.fs .viewrow .dock>button:not([aria-pressed="true"]),.pin.fs .viewrow .vbtn:not([aria-pressed="true"]){background:rgba(14,16,20,.72);border-color:rgba(255,255,255,.16);color:#F3F1EC}
+.noclip .viewrow,.noclip .recrow{display:none}
+/* one tool at a time */
+.panel>.tool{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;min-width:0}
+.panel>.tool.toff{display:none!important}
+html body .tool>.anal:not([hidden]),html body .tool>.hipcard:not([hidden]){display:grid!important;grid-template-columns:minmax(0,1fr);gap:12px}
+#cutCard .subhead:has(#cutSum:empty){display:none}
+.tool>[hidden]{display:none!important}
+#cutCard .subhead h3{display:none}#cutSum:empty,#cutClear:disabled,#seqEmpty:not([hidden])~details.more{display:none}
+#cutCard .tle-bar{flex-wrap:nowrap}#cutCard .tle-bar{gap:6px}#cutCard .tle-bar .btn{padding-left:9px;padding-right:9px;min-width:0;white-space:nowrap}
+.tool>.anal,.tool>.fitcard,.tool>.hipcard{border:0;padding:0;background:none;box-shadow:none;margin:0}
+.toolrow{display:flex;align-items:center;gap:6px;min-width:0}
+.toolchips{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto;min-width:0;overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 22px),transparent);padding-right:18px}
+.toolchips::-webkit-scrollbar{display:none}
+.toolchip{flex:none;min-width:60px;min-height:52px;padding:6px 6px 5px;border-radius:12px;border:1px solid transparent;background:transparent;color:var(--muted);font:600 12px/1.1 var(--f-body);cursor:pointer;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;white-space:nowrap}
+.toolchip svg{width:21px;height:21px}
+.toolchip[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.toolbtn{flex:none;min-width:40px;min-height:40px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:700 15px var(--f-body);cursor:pointer}
+.toolbtn.done{width:46px;height:46px;display:grid;place-items:center;border-radius:50%}.toolbtn.done svg{width:20px;height:20px}
+#helpBtn[aria-pressed="true"]{background:var(--dance);border-color:var(--dance);color:#0E1014}
+/* explanations only with ? on */
+body:not(.help) .how{display:none!important}
+.warnlist{color:var(--muted)}
+/* Song holds Tempo, Routine holds Moves */
+#t-tempo,#t-moves{display:none!important}
+.tabs,html.rs-hosted .tabs{--ntabs:3}html.rs-hosted .tabs{--ntabs:4}
+.tab.lit,.tab.on{background:var(--surface);color:var(--ink)}
+.tab[aria-selected="true"]:not(.lit){background:transparent;color:var(--muted);box-shadow:none}
+@media (min-width:861px){#toolDone{display:none}}
+@media (max-width:860px){
+  .tab[aria-selected="true"]:not(.lit){color:var(--muted);font-weight:600}
+  .tab[aria-selected="true"]:not(.lit)::before{background:transparent!important}
+  .tab.lit{color:var(--ink);font-weight:700}.tab.lit::before{background:var(--tabc,var(--dance))!important;transform:scaleX(1)}
+  .tab .ti{width:22px;height:22px}
+  .stage{aspect-ratio:auto!important;width:100%}
+  html,body,.wrap{overflow-anchor:none}   /* the video changing size mustn't scroll the page */
+  /* Clip / Routine on its own line, so the buttons keep their names; while editing it follows the open tab by itself */
+  .recrow{flex-wrap:wrap}.recrow .seg.mode{flex:1 0 100%;order:-1}.recrow .seg.mode button{min-height:32px}
+  .editing:not(.focusing) .recrow{display:none!important}
+  .watching .panel,.focusing .panel,.focusing .toolrow{display:none!important}
+  .editing:not(.focusing) :is(.viewrow,.pulses,.recrow>.ib,.playopts,.learnbar,.take,.start,.learnstrip,.snipstrip){display:none!important}
+  /* drawing the crop box or tapping the dancer: just the video, the play bar and that tool */
+  .focusing :is(.viewrow,.pulses,.recrow,.cardlane){display:none!important}
+  .toolrow{position:sticky;top:var(--pinb,0px);z-index:29;background:var(--bg);margin:-12px -16px 0;padding:4px 16px 8px}
+  .panel{background:none;border:0;border-radius:0;padding:0 0 8px;gap:14px}
+  .editing .pin{padding-bottom:4px!important}.editing .pin.stuck{box-shadow:none;border-bottom-color:transparent!important}
+}
+/* the next step, once there's a clip */
+.start.one h2,.start.one li.done,.start.one #st3{display:none}
+.start:not(.one) #st1 .go{display:none}
+.sel.sm{min-height:38px}
+/* tests only (window.RS_ALLTOOLS): every tool at once, like the old long page, so older tests can reach every control */
+body.alltools .panel>.tool.toff{display:grid!important}body.alltools .panel>.tool.toff:has(>#fitCard[hidden]:only-child){display:none!important}
+body.alltools:not(.help) .how{display:block!important}
+body.alltools :is(#t-tempo,#t-moves){display:flex!important}body.alltools .tabs{--ntabs:6!important}
+body.alltools .toolrow{position:static!important}
 </style>
 <style>
 /* standalone app: what the artifact viewer used to provide */
@@ -832,6 +903,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
     <div class="hdr-r">
       <span class="savestate" id="saveState" aria-live="polite"></span>
       <button class="btn sm ghost ibtn mv-only" id="mvBtn" hidden title="Body: mirror, Worldline, Pulse and practice" aria-label="Body"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="4" r="2.4" fill="currentColor"/><path d="M10 7v6M10 13l-3 5M10 13l3 5M5 9.5l5-1.5 5 1.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span class="lbl">Body</span></button>
+      <button type="button" class="btn sm ghost ibtn" id="helpBtn" aria-pressed="false" aria-label="Show tips" title="Show tips: how each tool works"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 9a3.5 3.5 0 1 1 5 3.2c-1 .5-1.5 1.1-1.5 2.3"/><path d="M12 18.5v.1"/></svg><span class="lbl">Tips</span></button>
       <button class="btn sm ghost ibtn" id="lookBtn" aria-haspopup="dialog" title="Colours, sounds and themes" aria-label="Look"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5a7.5 7.5 0 1 0 0 15c1.2 0 1.8-.8 1.6-1.8-.2-1.1.3-2 1.5-2h1.6a2.8 2.8 0 0 0 2.8-2.8C17.5 6 14.2 2.5 10 2.5z" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/><circle cx="6.3" cy="9" r="1.3" fill="currentColor"/><circle cx="8.8" cy="5.9" r="1.3" fill="currentColor"/><circle cx="12.6" cy="6.2" r="1.3" fill="currentColor"/></svg><span class="lbl">Look</span></button>
       <button class="btn sm ghost ibtn" id="projBtn" aria-haspopup="dialog" title="Projects: save, open, back up" aria-label="Projects"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 5.5a1.5 1.5 0 0 1 1.5-1.5h3.6l1.8 2h6.6a1.5 1.5 0 0 1 1.5 1.5v7.5a1.5 1.5 0 0 1-1.5 1.5H4a1.5 1.5 0 0 1-1.5-1.5z" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/></svg><span class="lbl">Projects</span></button>
     </div>
@@ -878,14 +950,21 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
       <ul class="list" id="missList"></ul>
       <p class="hint">Your moves and settings are saved, but these files aren't on this phone. Pick the same files again and everything reconnects.</p>
     </div>
+        <p class="hint" id="projMsg" hidden></p>
+    <div class="field">
+      <div class="subhead"><span class="label">Saved projects</span><button class="btn sm primary" id="projNew">+ New project</button></div>
+      <ul class="list" id="projList"></ul>
+      <div class="empty-note" id="projEmpty">Nothing else saved yet.</div>
+    </div>
+    <details class="more" data-more="share"><summary>Back up and share <span>save a copy, send a routine, open a backup</span></summary>
     <div class="row">
-      <button class="btn" id="projNew">New project</button>
-      <button class="btn" id="projHeal">Fix playback</button>
       <button class="btn" id="projExport">Save backup file</button>
       <button class="btn" id="projShare">Share routine with videos</button>
       <label class="btn file">Open backup or shared routine<input type="file" id="projImport"></label>
     </div>
-    <p class="hint" id="projMsg" hidden></p>
+    <p class="hint">Projects stay in this app on this phone. The backup file keeps moves, trims, settings and body tracking, but not the videos, songs or cut-outs (track again for a cut-out).</p>
+    </details>
+    <details class="more" data-more="store"><summary>Storage and fixes <span>free up space, fix playback, start again, phone check</span></summary>
     <div class="field" id="storeBox">
       <span class="label">Storage on this phone</span>
       <div class="store-bar" id="storeBar" aria-hidden="true"><i class="u-media"></i><i class="u-body"></i><i class="u-unused"></i><i class="u-other"></i></div>
@@ -898,6 +977,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
     <div class="field" id="freshBox">
       <span class="label">Start again</span>
       <div class="row">
+        <button class="btn" id="projHeal">Fix playback</button>
         <button class="btn" id="freshBtn">Start fresh</button>
         <button class="btn danger" id="wipeBtn">Erase everything…</button>
       </div>
@@ -908,12 +988,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
       <textarea id="phoneCheckOut" class="phone-check" readonly hidden aria-label="Phone check"></textarea>
       <p class="hint">Copies the app version, this phone and browser, how takes are recorded, tracking speed, the last sound check, storage and recent errors. No video, names or personal details. Paste it into a message when something goes wrong.</p>
     </div>
-    <div class="field">
-      <span class="label">Saved projects</span>
-      <ul class="list" id="projList"></ul>
-      <div class="empty-note" id="projEmpty">Nothing else saved yet.</div>
-    </div>
-    <p class="hint">Projects stay in this app on this phone. The backup file keeps moves, trims, settings and body tracking, but not the videos, songs or cut-outs (track again for a cut-out).</p>
+    </details>
   </section>
 
   <div class="grid">
@@ -942,26 +1017,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
               <button type="button" class="pchip" id="prResClose" aria-label="Close the results">Close</button>
             </div>
           </div>
-          <button type="button" class="fsbtn cardsbtn" id="dkCards" hidden aria-pressed="false" aria-label="Move cards" title="Move cards: the moves as still figures with arrows, one per beat"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="2" width="15" height="16" rx="3" stroke="currentColor" stroke-width="1.8" fill="none"/><circle cx="10" cy="6" r="1.7" fill="currentColor"/><path d="M10 8.2v4M10 12.2l-2.4 3.4M10 12.2l2.4 3.4M6.5 10.4l3.5-1.4 3.4-1.6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M13.4 7.4l1.6-2.2m0 0l-2.4.3m2.4-.3l.1 2.4" stroke="#FFD740" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></button>
-          <button class="fsbtn mirbtn" id="mirBtn" type="button" aria-pressed="false" aria-label="Mirror the clip" title="Mirror the clip (left and right swap, like a mirror)" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18" stroke-dasharray="2 3"/><path d="M9 7L3 12l6 5z"/><path d="M15 7l6 5-6 5z" fill="currentColor"/></svg></button>
           <button class="fsbtn" id="fsBtn" type="button" aria-label="Full screen" hidden><svg class="ico-enter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="ico-exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
-          <div class="dock mv-only" id="dock" hidden>
-            <button type="button" id="dkBody" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="4" r="2.4" fill="currentColor"/><path d="M10 7v6M10 13l-3 5M10 13l3 5M5 9.5l5-1.5 5 1.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Body</span></button>
-            <button type="button" class="hips" id="dkHips" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 11c2-5 5 4 7 0s5-5 7 0" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><span>Hips</span></button>
-            <button type="button" class="cut" id="dkCut" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="5" cy="15" r="2.6" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="15" cy="15" r="2.6" stroke="currentColor" stroke-width="2" fill="none"/><path d="M6.8 13.2L15 3M13.2 13.2L5 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Cut out</span></button>
-            <button type="button" class="grp" id="dkGroup" aria-pressed="false" hidden title="Group preview: copies of the dancer side by side"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="4.5" r="2" fill="currentColor"/><circle cx="3.8" cy="6.5" r="1.7" fill="currentColor"/><circle cx="16.2" cy="6.5" r="1.7" fill="currentColor"/><path d="M10 8v5M10 13l-2.4 4.5M10 13l2.4 4.5M3.8 9.5v4l-1.8 3.5M3.8 13.5l1.8 3.5M16.2 9.5v4l-1.8 3.5M16.2 13.5l1.8 3.5" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg><span>Group</span></button>
-            <span class="bgpick" id="dkBg" hidden role="group" aria-label="Background behind the dancer">
-              <button type="button" data-bg="dark" aria-label="Dark background" aria-pressed="true" style="background:#08090C"></button>
-              <button type="button" data-bg="colour" aria-label="Colour background" aria-pressed="false" style="background:#2B2F6B"></button>
-              <button type="button" data-bg="blur" aria-label="Blurred background" aria-pressed="false" style="background:linear-gradient(135deg,#6b6f78,#2a2d33)"></button>
-              <button type="button" data-bg="dim" aria-label="Dim the rest of the frame" aria-pressed="false" style="background:linear-gradient(90deg,#08090C 50%,#4a4f5a 50%)"></button>
-            </span>
-            <span class="partpick" id="dkPart" hidden role="group" aria-label="Which part of the body">
-              <button type="button" data-part="all" aria-pressed="true" aria-label="Whole body" title="Whole body"><svg class="pi" viewBox="0 0 20 24" aria-hidden="true"><g stroke-width="2.4" stroke-linecap="round" fill="none"><g stroke="currentColor" opacity="1"><circle cx="10" cy="3.6" r="2.4" fill="currentColor" stroke="none"/><path d="M10 7.5v6M4 9.5l6-1.5 6 1.5M4 9.5l-1 5M16 9.5l1 5"/></g><g stroke="currentColor" opacity="1"><path d="M10 13.5l-3.5 9M10 13.5l3.5 9"/></g></g></svg><span>Whole</span></button>
-              <button type="button" data-part="upper" aria-pressed="false" aria-label="Upper body" title="Upper body"><svg class="pi" viewBox="0 0 20 24" aria-hidden="true"><g stroke-width="2.4" stroke-linecap="round" fill="none"><g stroke="currentColor" opacity="1"><circle cx="10" cy="3.6" r="2.4" fill="currentColor" stroke="none"/><path d="M10 7.5v6M4 9.5l6-1.5 6 1.5M4 9.5l-1 5M16 9.5l1 5"/></g><g stroke="currentColor" opacity="0.28"><path d="M10 13.5l-3.5 9M10 13.5l3.5 9"/></g></g></svg><span>Upper</span></button>
-              <button type="button" data-part="legs" aria-pressed="false" aria-label="Legs" title="Legs"><svg class="pi" viewBox="0 0 20 24" aria-hidden="true"><g stroke-width="2.4" stroke-linecap="round" fill="none"><g stroke="currentColor" opacity="0.28"><circle cx="10" cy="3.6" r="2.4" fill="currentColor" stroke="none"/><path d="M10 7.5v6M4 9.5l6-1.5 6 1.5M4 9.5l-1 5M16 9.5l1 5"/></g><g stroke="currentColor" opacity="1"><path d="M10 13.5l-3.5 9M10 13.5l3.5 9"/></g></g></svg><span>Legs</span></button>
-            </span>
-          </div>
           <div class="recdot" id="recDot" hidden>Recording</div>
           <div class="studytag" id="studyTag" hidden>Study · ½ speed · looping</div>
           <div class="studytag learntag" id="learnTag" hidden>Learn</div>
@@ -980,6 +1036,28 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
             </div>
             <div class="tcol"><span class="time" id="time">0:00.0</span><button type="button" class="spdpill" id="spdBtn" aria-expanded="false" aria-controls="spdStrip" title="Clip speed" disabled>×1.00</button></div>
           </div>
+        <!-- what the video shows: right under the play bar, so it never covers the dancer (above the play bar in full screen) -->
+        <div class="viewrow" id="viewRow" role="group" aria-label="Show on the video">
+          <div class="dock mv-only" id="dock" hidden>
+            <button type="button" id="dkBody" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="4" r="2.4" fill="currentColor"/><path d="M10 7v6M10 13l-3 5M10 13l3 5M5 9.5l5-1.5 5 1.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Body</span></button>
+            <button type="button" class="hips" id="dkHips" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 11c2-5 5 4 7 0s5-5 7 0" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><span>Hips</span></button>
+            <button type="button" class="cut" id="dkCut" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="5" cy="15" r="2.6" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="15" cy="15" r="2.6" stroke="currentColor" stroke-width="2" fill="none"/><path d="M6.8 13.2L15 3M13.2 13.2L5 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Cut out</span></button>
+            <button type="button" class="grp" id="dkGroup" aria-pressed="false" hidden title="Group preview: copies of the dancer side by side"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="4.5" r="2" fill="currentColor"/><circle cx="3.8" cy="6.5" r="1.7" fill="currentColor"/><circle cx="16.2" cy="6.5" r="1.7" fill="currentColor"/><path d="M10 8v5M10 13l-2.4 4.5M10 13l2.4 4.5M3.8 9.5v4l-1.8 3.5M3.8 13.5l1.8 3.5M16.2 9.5v4l-1.8 3.5M16.2 13.5l1.8 3.5" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg><span>Group</span></button>
+            <span class="bgpick" id="dkBg" hidden role="group" aria-label="Background behind the dancer">
+              <button type="button" data-bg="dark" aria-label="Dark background" aria-pressed="true" style="background:#08090C"></button>
+              <button type="button" data-bg="colour" aria-label="Colour background" aria-pressed="false" style="background:#2B2F6B"></button>
+              <button type="button" data-bg="blur" aria-label="Blurred background" aria-pressed="false" style="background:linear-gradient(135deg,#6b6f78,#2a2d33)"></button>
+              <button type="button" data-bg="dim" aria-label="Dim the rest of the frame" aria-pressed="false" style="background:linear-gradient(90deg,#08090C 50%,#4a4f5a 50%)"></button>
+            </span>
+            <span class="partpick" id="dkPart" hidden role="group" aria-label="Which part of the body">
+              <button type="button" data-part="all" aria-pressed="true" aria-label="Whole body" title="Whole body"><svg class="pi" viewBox="0 0 20 24" aria-hidden="true"><g stroke-width="2.4" stroke-linecap="round" fill="none"><g stroke="currentColor" opacity="1"><circle cx="10" cy="3.6" r="2.4" fill="currentColor" stroke="none"/><path d="M10 7.5v6M4 9.5l6-1.5 6 1.5M4 9.5l-1 5M16 9.5l1 5"/></g><g stroke="currentColor" opacity="1"><path d="M10 13.5l-3.5 9M10 13.5l3.5 9"/></g></g></svg><span>Whole</span></button>
+              <button type="button" data-part="upper" aria-pressed="false" aria-label="Upper body" title="Upper body"><svg class="pi" viewBox="0 0 20 24" aria-hidden="true"><g stroke-width="2.4" stroke-linecap="round" fill="none"><g stroke="currentColor" opacity="1"><circle cx="10" cy="3.6" r="2.4" fill="currentColor" stroke="none"/><path d="M10 7.5v6M4 9.5l6-1.5 6 1.5M4 9.5l-1 5M16 9.5l1 5"/></g><g stroke="currentColor" opacity="0.28"><path d="M10 13.5l-3.5 9M10 13.5l3.5 9"/></g></g></svg><span>Upper</span></button>
+              <button type="button" data-part="legs" aria-pressed="false" aria-label="Legs" title="Legs"><svg class="pi" viewBox="0 0 20 24" aria-hidden="true"><g stroke-width="2.4" stroke-linecap="round" fill="none"><g stroke="currentColor" opacity="0.28"><circle cx="10" cy="3.6" r="2.4" fill="currentColor" stroke="none"/><path d="M10 7.5v6M4 9.5l6-1.5 6 1.5M4 9.5l-1 5M16 9.5l1 5"/></g><g stroke="currentColor" opacity="1"><path d="M10 13.5l-3.5 9M10 13.5l3.5 9"/></g></g></svg><span>Legs</span></button>
+            </span>
+          </div>
+          <button type="button" class="vbtn cardsbtn" id="dkCards" hidden aria-pressed="false" aria-label="Move cards" title="Move cards: the moves as still figures with arrows, one per beat"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="2" width="15" height="16" rx="3" stroke="currentColor" stroke-width="1.8" fill="none"/><circle cx="10" cy="6" r="1.7" fill="currentColor"/><path d="M10 8.2v4M10 12.2l-2.4 3.4M10 12.2l2.4 3.4M6.5 10.4l3.5-1.4 3.4-1.6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M13.4 7.4l1.6-2.2m0 0l-2.4.3m2.4-.3l.1 2.4" stroke="#FFD740" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg><span>Cards</span></button>
+          <button class="vbtn mirbtn" id="mirBtn" type="button" aria-pressed="false" aria-label="Mirror the clip" title="Mirror the clip (left and right swap, like a mirror)" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18" stroke-dasharray="2 3"/><path d="M9 7L3 12l6 5z"/><path d="M15 7l6 5-6 5z" fill="currentColor"/></svg><span>Mirror</span></button>
+        </div>
           <div class="spdstrip" id="spdStrip" hidden aria-label="Clip speed">
             <button type="button" class="lsbtn" id="spdLess" aria-label="Slower">−</button>
             <input type="range" id="spdRange" min="0.25" max="2.5" step="0.01" value="1" aria-label="Clip speed">
@@ -1045,7 +1123,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
             <button type="button" class="pchip" id="pracCam" title="Turn your camera on to see yourself on the now pose">Add my camera</button>
           </div>
           <p class="pracmsg" id="pracMsg" aria-live="polite"></p>
-          <button type="button" class="linkbtn" id="pracMore">Worldline and more: open in Body ↗</button>
+          <button type="button" class="linkbtn" id="pracMore">Open the full Body view ↗</button>
         </div>
         <div class="cutbar mv-only" id="cutBar" hidden aria-label="Cut-out options"></div>
         <div class="groupbar mv-only" id="groupBar" hidden aria-label="Group preview">
@@ -1131,7 +1209,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
         <div class="row">
           <button class="btn primary" id="saveBtn">Save video</button>
           <button class="btn" id="discardBtn">Discard</button>
-          <button class="btn mv-only" id="mvTake">Practise this take in Body</button>
+          <button class="btn mv-only" id="mvTake">Practise this take</button>
           <span class="hint" id="saveMsg"></span>
         </div>
       </section>
@@ -1155,117 +1233,92 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
         <button class="tab" role="tab" id="t-tempo" aria-controls="p-tempo" aria-selected="false" tabindex="-1"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8l-3-17h-2z"/><path d="M12 15l5-8"/></svg>Tempo</button>
         <button class="tab" role="tab" id="t-moves" aria-controls="p-moves" aria-selected="false" tabindex="-1"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3c2 0 3 2 3 5s-1 4-3 4-3-1-3-4 1-5 3-5zM6 15h3v3a1.5 1.5 0 0 1-3 0zM17 7c2 0 3 2 3 5s-1 4-3 4-3-1-3-4 1-5 3-5zM15 19h3v1.5a1.5 1.5 0 0 1-3 0z"/></svg>Moves</button>
         <button class="tab" role="tab" id="t-routine" aria-controls="p-routine" aria-selected="false" tabindex="-1"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h3M4 12h3M4 18h3M10 6h10M10 12h10M10 18h10"/></svg>Routine</button>
-        <button class="tab mv-only" id="t-body" type="button" title="Body: mirror with your camera, Worldline, Pulse and practice"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2.2"/><path d="M12 8v6M12 14l-3.5 7M12 14l3.5 7M5 10l7-2 7 2"/></svg>Body</button>
+        <button class="tab mv-only" id="t-body" type="button" title="Practise with your camera beside the dancer"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2.2"/><path d="M12 8v6M12 14l-3.5 7M12 14l3.5 7M5 10l7-2 7 2"/></svg>Practice</button>
       </div>
 
+      <!-- one tool at a time: the open tab's tools; the panels below only show the picked one (src/shell.js) -->
+      <div class="toolrow" id="toolRow" hidden><div class="toolchips" id="toolChips" role="group" aria-label="Tools"></div>
+        <button type="button" class="toolbtn done" id="toolDone" aria-label="Done: back to the video" title="Done: back to the video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></button></div>
       <!-- CLIP: 1 your videos and the dancer's body · 2 speed, start and end, hits, compare · 3 more options -->
       <section class="panel clip" id="p-clip" role="tabpanel" aria-labelledby="t-clip">
+        <p class="note" id="clipNote" hidden>The routine is playing. Tap Clip under the video to edit this clip.</p>
+        <div class="tool" data-tool="videos">
         <div class="field">
           <span class="label">Videos</span>
           <div class="chips srcChips" id="srcChips"></div>
           <p class="hint" id="vidName">Add one or more dance videos. Moves from any of them can go in one routine.</p>
         </div>
-        <div class="anal lv1 mv-only" id="bodyCard">
-          <div class="subhead"><h3>Dancer’s body</h3></div>
-          <div class="bodyrow mv-only" id="bodyRow">
-            <button class="btn sm primary" id="bodyTrack" disabled>Track body</button>
-            <button class="btn sm" id="bodyFresh" hidden>Start over</button>
-            <label class="check"><input type="checkbox" id="bodyShow" checked> Skeleton</label>
-            <label class="check"><input type="checkbox" id="hipShow" checked> Hip path</label>
-          </div>
-          <div class="row mv-only" id="trackQRow"><span class="label">Tracking</span><div class="seg" id="trackQ" role="group" aria-label="Tracking quality" style="grid-template-columns:auto auto auto"><button type="button" data-q="rtm" aria-pressed="true">RTMPose</button><button type="button" data-q="accurate" aria-pressed="false">Accurate</button><button type="button" data-q="fast" aria-pressed="false">Faster</button></div><span class="hint" id="trackQNote"></span><span class="rtmget" id="rtmGetRow" hidden><button type="button" class="btn sm" id="rtmGet">Download it now</button><span class="hint" id="rtmGetMsg"></span></span></div>
-          <div class="row mv-only" id="cmpRow" hidden><span class="label">Compare</span><div class="seg" id="cmpSeg" role="group" aria-label="Which skeleton" style="grid-template-columns:auto auto auto"><button type="button" data-c="now" aria-pressed="true" id="cmpNow">This track</button><button type="button" data-c="prev" aria-pressed="false" id="cmpPrev">Previous</button><button type="button" data-c="both" aria-pressed="false">Both</button></div></div>
-          <div class="prog" id="bodyProg" hidden><i></i></div>
-          <div class="row mv-only" id="pickRow"><button class="btn sm" id="bodyPick">Choose the dancer</button><button class="btn sm" id="cropBtn" aria-pressed="false" title="Draw a box around one dancer: tracking looks only inside it">Crop to a dancer</button><span class="hint" id="pickMsg"></span></div>
-          <p class="hint mv-only" id="cropState"></p>
-          <p class="hint mv-only" id="bodyInfo">Track body follows the dancer on every frame (pelvis, hips, feet and hands) and draws it over the video. It plays the clip through once, silently.</p>
-          <section class="hipcard mv-only" id="hipCard" hidden aria-labelledby="h-hip">
-            <div class="subhead"><h3 id="h-hip">Hip moves</h3><span class="hint" id="hipNow"></span></div>
-            <div class="hipgraph"><canvas id="hipCanvas" role="img" aria-label="Hip tilt and sway over the clip"></canvas></div>
-            <p class="hipbeat" id="hipBeat"></p>
-            <p class="patline" id="patLine"></p>
-            <div class="hipkey"><span><i style="background:var(--hips)"></i>Tilt (up = right side higher)</span><span><i style="background:#F3F1EC"></i>Sway (up = hips to the right)</span><span><i style="background:var(--song)"></i>Beats</span><span><i style="background:var(--ok);border-radius:50%;width:8px;height:8px"></i>Hip hit on the beat</span><span><i style="background:var(--hips);border-radius:50%;width:8px;height:8px"></i>Hip hit off it</span></div>
-            <p class="hint">Tap the graph to jump there. On the video, the pink bar is the hips, the dashed line is level, and the meter shows tilt, the hips' path under the chest (a whine draws a loop) and which way they face.</p>
-          </section>
-        </div>
-        <p class="note" id="clipNote" hidden>Routine is on, so the start and end below are paused. Switch to "Clip" under the video to use them.</p>
-        <div class="anal lv2" id="timingCard">
         <div class="field">
-          <div class="field-top"><label class="label" for="vRate">Clip speed</label><span class="val" id="vRateOut">×1.00</span></div>
-          <input type="range" id="vRate" min="0.25" max="2.5" step="0.01" value="1">
-        </div>
-        <div class="field">
-          <div class="field-top"><label class="label" for="inRange">Clip starts at</label><span class="val" id="inVal">0:00.00</span></div>
-          <input type="range" id="inRange" min="0" max="1" step="0.01" value="0" disabled>
-          <p class="hint">Drag to the moment the dance should begin. The video shows that frame as you drag, and the song lines up from here.</p>
-        </div>
-        <div class="field both">
-          <div class="field-top"><span class="label">Move both starts</span><span class="val" id="bothOut"></span></div>
-          <div class="nudges">
-            <button class="btn sm" data-both="-2">−2s</button><button class="btn sm" data-both="-1">−1s</button><button class="btn sm" data-both="-0.5">−½s</button>
-            <button class="btn sm" data-both="0.5">+½s</button><button class="btn sm" data-both="1">+1s</button><button class="btn sm" data-both="2">+2s</button>
-          </div>
-          <p class="hint" id="bothMsg">Starts the dance and the song earlier (−) or later (+) together, so every move stays on the same part of the music. A speed graph or aligned moves stay exactly where they are.</p>
-        </div>
-        <div class="row" style="justify-content:space-between">
-          <span class="label">Ends at <span class="val" id="outVal" style="margin-left:6px">End</span></span>
-          <div class="row" style="gap:6px">
-            <button class="btn sm" id="setOut" disabled>Set to current</button>
-            <button class="btn sm" id="clearOut" disabled>Full clip</button>
+            <label class="check"><input type="checkbox" id="origAudio"> Play the clip's own sound too</label>
+            <label class="check mv-only"><input type="checkbox" id="recBody"> Draw the skeleton on recorded takes</label>
           </div>
         </div>
-        </div>
+        <div class="tool" id="timingCard" data-tool="trim">
         <div class="anal lv2 cutcard" id="cutCard">
-          <div class="subhead"><h3>Cut the clip</h3><span class="hint" id="cutSum"></span></div>
+          <div class="subhead"><h3>Trim and cut</h3><span class="hint" id="cutSum"></span></div>
           <div class="tle"><canvas id="cutCanvas" role="img" aria-label="The clip as a strip of pictures: cut parts are crossed out. Tap to go there, drag to scroll, pinch to zoom, drag the white edges to adjust."></canvas></div>
           <div class="tle-bar">
-            <button class="btn sm primary" id="cutSplit" disabled>✂ Split here</button>
-            <button class="btn sm" id="cutToggle" disabled>Cut this part</button>
+            <button class="btn sm primary" id="cutSplit" disabled>✂ Split</button>
+            <button class="btn sm" id="cutToggle" disabled>Cut part</button>
             <button class="btn sm" id="cutRev" disabled><svg class="bi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>Reverse</button>
-            <button class="btn sm ghost" id="cutUndo" disabled>Undo</button>
+            <button class="btn sm ghost" id="cutUndo" disabled aria-label="Undo" title="Undo">↶</button>
             <span class="tle-zoom"><button class="btn sm" id="cutZoomOut" aria-label="Zoom out" disabled>−</button><button class="btn sm" id="cutZoomIn" aria-label="Zoom in" disabled>+</button></span>
           </div>
-          <p class="hint">Get rid of the parts you don't need instead of speeding through them. Play or scrub to a spot and tap <b>Split here</b>, tap a part to pick it, then <b>Cut this part</b>. Drag the white edges to adjust. Cut parts are skipped and the song keeps going. <b>Reverse</b> plays the part you picked, then the same part backwards straight after it (a new copy of the clip, with the skeleton). <button class="linkbtn" id="cutClear" disabled>Clear all cuts</button></p>
+          <p class="how hint">Drag the <b>yellow</b> ends to set where the clip starts and stops. To drop something in the middle: <b>Split</b> at its start and end, tap that part, then <b>Cut part</b>. Cut parts are skipped and the song keeps going. <b>Reverse</b> plays the part you picked, then the same part backwards (a new copy of the clip).</p>
+          <p class="hint"><button class="linkbtn" id="cutClear" disabled>Clear all cuts</button></p>
           <div class="prog" id="cutProg" hidden><i></i></div>
           <p class="hint" id="cutRevMsg" hidden aria-live="polite"></p>
         </div>
-        <div class="anal lv2" id="danceCard">
-          <div class="subhead"><h3>Dance hits</h3><button class="btn sm" id="danceAnalyze" disabled>Find hits</button></div>
-          <div class="prog" id="danceProg" hidden><i></i></div>
-          <p class="hint" id="danceInfo">Finds the moments the dancer hits: sharp stops and changes of direction. They show as blue ticks under the video, next to the song's beats in orange.</p>
-          <ul class="warnlist" id="danceWarn"></ul>
-          <div class="row" id="hitRow" hidden><button class="btn sm" id="hitCheck">Tap to check</button><button class="btn ghost sm" id="hitClear">Clear hits</button></div>
-          <div class="subhead" id="hitLevelRow" hidden><span class="label">Hits per move</span>
-            <div class="seg" id="hitLevel" role="group" aria-label="How many hits to show">
-              <button data-hl="fewer" aria-pressed="false">Fewer</button><button data-hl="normal" aria-pressed="true">Normal</button><button data-hl="more" aria-pressed="false">More</button></div></div>
-          <div class="row"><button class="btn sm" id="hitMark">Mark hits myself</button><button class="btn ghost sm" id="hitUndo" hidden>Undo</button></div>
-          <button class="btn bigtap" id="hitTap" hidden>Hit</button>
-          <p class="hint" id="hitCheckMsg"></p>
+        <details class="more" data-more="trim">
+          <summary>Exact start and end <span>to the frame, or move the clip and the song together</span></summary>
+          <div class="field">
+          <div class="field-top"><label class="label" for="inRange">Clip starts at</label><span class="val" id="inVal">0:00.00</span></div>
+          <input type="range" id="inRange" min="0" max="1" step="0.01" value="0" disabled>
+          <p class="how hint">Drag to the moment the dance should begin. The video shows that frame as you drag, and the song lines up from here.</p>
         </div>
-        <div class="anal lv2 mv-only" id="cmpCard">
-          <div class="cmprow mv-only" id="cmpTryRow"><span class="label">Compare a try</span><select id="cmpPick" class="txt" aria-label="Video of your try"></select><button class="btn sm" id="cmpGo">Compare</button></div>
-          <p class="hint mv-only" id="cmpOut"></p>
-        </div>
-        <details class="more" data-more="clip">
-          <summary>More options <span>fine-tune start and speed, speed graph, clip sound, takes</span></summary>
           <div class="field"><span class="label">Fine-tune clip start</span>
           <div class="nudges">
             <button class="btn sm" data-in="-1" disabled>−1s</button><button class="btn sm" data-in="-0.1" disabled>−0.1</button><button class="btn sm" data-in="-0.02" disabled>−0.02</button>
             <button class="btn sm" data-in="0.02" disabled>+0.02</button><button class="btn sm" data-in="0.1" disabled>+0.1</button><button class="btn sm" data-in="1" disabled>+1s</button>
           </div>
           </div>
-          <div class="field"><span class="label">Fine-tune clip speed</span>
+          <div class="row" style="justify-content:space-between">
+          <span class="label">Ends at <span class="val" id="outVal" style="margin-left:6px">End</span></span>
+          <div class="row" style="gap:6px">
+            <button class="btn sm" id="setOut" disabled>Set to current</button>
+            <button class="btn sm" id="clearOut" disabled>Full clip</button>
+          </div>
+        </div>
+          <div class="field both">
+          <div class="field-top"><span class="label">Move both starts</span><span class="val" id="bothOut"></span></div>
+          <div class="nudges">
+            <button class="btn sm" data-both="-2">−2s</button><button class="btn sm" data-both="-1">−1s</button><button class="btn sm" data-both="-0.5">−½s</button>
+            <button class="btn sm" data-both="0.5">+½s</button><button class="btn sm" data-both="1">+1s</button><button class="btn sm" data-both="2">+2s</button>
+          </div>
+          <p class="how hint">Starts the dance and the song earlier (−) or later (+) together, so every move stays on the same part of the music.</p>
+          <p class="hint" id="bothMsg"></p>
+        </div>
+        </details>
+        </div>
+        <div class="tool" data-tool="speed">
+        <div class="field">
+          <div class="field-top"><label class="label" for="vRate">Clip speed</label><span class="val" id="vRateOut">×1.00</span></div>
+          <input type="range" id="vRate" min="0.25" max="2.5" step="0.01" value="1">
+        </div>
+        <div class="field"><span class="label">Fine-tune clip speed</span>
           <div class="nudges">
             <button class="btn sm" data-v="-0.05">−5%</button><button class="btn sm" data-v="-0.01">−1%</button>
             <button class="btn sm" data-v="0">×1</button>
             <button class="btn sm" data-v="0.01">+1%</button><button class="btn sm" data-v="0.05">+5%</button>
           </div>
           </div>
+        </div>
+        <div class="tool" data-tool="graph">
         <div id="spdHome" hidden></div>
         <section class="anal spd off" id="spdCard" aria-labelledby="h-spd">
           <div class="spd-top"><h3 id="h-spd">Speed graph</h3>
             <label class="switch"><input type="checkbox" id="spdOn" aria-describedby="spdHelp"> <span id="spdOnTxt">Off</span></label></div>
-          <p class="hint" id="spdHelp">Draw how fast the dance plays. Up is faster, down is slower. Tap the graph to add a point, drag points to shape it. The song keeps its own speed.</p>
+          <p class="how hint" id="spdHelp">Draw how fast the dance plays. Up is faster, down is slower. Tap the graph to add a point, drag points to shape it. The song keeps its own speed.</p>
           <div class="spd-presets" role="group" aria-label="Quick shapes">
             <button class="btn sm" data-spd="slowmo">Slow-mo here</button>
             <button class="btn sm" data-spd="up">Speed up</button>
@@ -1289,7 +1342,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
                   <button class="btn sm pchip" data-cog="speed" aria-pressed="true">Speed</button><button class="btn sm pchip" data-cog="curve" aria-pressed="false">Curve</button>
                 </div>
                 <b class="spd-cog-val" id="spdCogVal">1×</b>
-                <p class="hint" id="spdCogHint">Turn the cog: clockwise is faster, one turn doubles the speed. It clicks at ½× ¾× 1× 1¼× 1½× 2×.</p>
+                <p class="how hint" id="spdCogHint">Turn the cog: clockwise is faster, one turn doubles the speed. It clicks at ½× ¾× 1× 1¼× 1½× 2×.</p>
               </div>
             </div>
           </div>
@@ -1299,11 +1352,55 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
             <button class="btn sm" id="spdUndo" disabled>Undo</button>
             <button class="btn sm pchip" id="spdSnap" aria-pressed="true" title="While dragging, points snap to dance hits, song beats and round speeds">Snap</button>
           </div>
-          <p class="hint" id="spdNote">Tap the graph to add a point, drag a point to move it (it snaps to hits, beats and round speeds), and use the buttons for small steps. Zoom with + or two fingers. Blue ticks are the dance hits, orange ticks the song's beats where they land.</p>
+          <p class="how hint" id="spdNote">Tap the graph to add a point, drag a point to move it (it snaps to hits, beats and round speeds), and use the buttons for small steps. Zoom with + or two fingers. Blue ticks are the dance hits, orange ticks the song's beats where they land.</p>
         </section>
+        </div>
+        <div class="tool" data-tool="body">
+        <div class="anal lv1 mv-only" id="bodyCard">
+          <div class="subhead"><h3>Dancer’s body</h3></div>
+          <div class="bodyrow mv-only" id="bodyRow">
+            <button class="btn sm primary" id="bodyTrack" disabled>Track body</button>
+            <button class="btn sm" id="bodyFresh" hidden>Start over</button>
+            <label class="check"><input type="checkbox" id="bodyShow" checked> Skeleton</label>
+            <label class="check"><input type="checkbox" id="hipShow" checked> Hip path</label>
+          </div>
+          <div class="row mv-only" id="trackQRow"><span class="label">Tracking</span><div class="seg" id="trackQ" role="group" aria-label="Tracking quality" style="grid-template-columns:auto auto auto"><button type="button" data-q="rtm" aria-pressed="true">RTMPose</button><button type="button" data-q="accurate" aria-pressed="false">Accurate</button><button type="button" data-q="fast" aria-pressed="false">Faster</button></div><span class="hint" id="trackQNote"></span><span class="rtmget" id="rtmGetRow" hidden><button type="button" class="btn sm" id="rtmGet">Download it now</button><span class="hint" id="rtmGetMsg"></span></span></div>
+          <div class="row mv-only" id="cmpRow" hidden><span class="label">Compare</span><div class="seg" id="cmpSeg" role="group" aria-label="Which skeleton" style="grid-template-columns:auto auto auto"><button type="button" data-c="now" aria-pressed="true" id="cmpNow">This track</button><button type="button" data-c="prev" aria-pressed="false" id="cmpPrev">Previous</button><button type="button" data-c="both" aria-pressed="false">Both</button></div></div>
+          <div class="prog" id="bodyProg" hidden><i></i></div>
+          <div class="row mv-only" id="pickRow"><button class="btn sm" id="bodyPick">Choose the dancer</button><button class="btn sm" id="cropBtn" aria-pressed="false" title="Draw a box around one dancer: tracking looks only inside it">Crop to a dancer</button><span class="hint" id="pickMsg"></span></div>
+          <p class="hint mv-only" id="cropState"></p>
+          <p class="hint mv-only" id="bodyInfo">Track body follows the dancer on every frame (pelvis, hips, feet and hands) and draws it over the video. It plays the clip through once, silently.</p>
+        </div>
+        </div>
+        <div class="tool" data-tool="hips">
+        <section class="hipcard mv-only" id="hipCard" hidden aria-labelledby="h-hip">
+            <div class="subhead"><h3 id="h-hip">Hip moves</h3><span class="hint" id="hipNow"></span></div>
+            <div class="hipgraph"><canvas id="hipCanvas" role="img" aria-label="Hip tilt and sway over the clip"></canvas></div>
+            <p class="hipbeat" id="hipBeat"></p>
+            <p class="patline" id="patLine"></p>
+            <div class="hipkey how"><span><i style="background:var(--hips)"></i>Tilt (up = right side higher)</span><span><i style="background:#F3F1EC"></i>Sway (up = hips to the right)</span><span><i style="background:var(--song)"></i>Beats</span><span><i style="background:var(--ok);border-radius:50%;width:8px;height:8px"></i>Hip hit on the beat</span><span><i style="background:var(--hips);border-radius:50%;width:8px;height:8px"></i>Hip hit off it</span></div>
+            <p class="how hint">Tap the graph to jump there. On the video, the pink bar is the hips, the dashed line is level, and the meter shows tilt, the hips' path under the chest (a whine draws a loop) and which way they face.</p>
+          </section>
+        </div>
+        <div class="tool" data-tool="hits">
+        <div class="anal lv2" id="danceCard">
+          <div class="subhead"><h3>Dance hits</h3><button class="btn sm" id="danceAnalyze" disabled>Find hits</button></div>
+          <div class="prog" id="danceProg" hidden><i></i></div>
+          <p class="hint" id="danceInfo">Finds the moments the dancer hits: sharp stops and changes of direction. They show as blue ticks under the video, next to the song's beats in orange.</p>
+          <ul class="warnlist" id="danceWarn"></ul>
+          <div class="row" id="hitRow" hidden><button class="btn sm" id="hitCheck">Tap to check</button><button class="btn ghost sm" id="hitClear">Clear hits</button></div>
+          <div class="subhead" id="hitLevelRow" hidden><span class="label">Hits per move</span>
+            <div class="seg" id="hitLevel" role="group" aria-label="How many hits to show">
+              <button data-hl="fewer" aria-pressed="false">Fewer</button><button data-hl="normal" aria-pressed="true">Normal</button><button data-hl="more" aria-pressed="false">More</button></div></div>
+          <div class="row"><button class="btn sm" id="hitMark">Mark hits myself</button><button class="btn ghost sm" id="hitUndo" hidden>Undo</button></div>
+          <button class="btn bigtap" id="hitTap" hidden>Hit</button>
+          <p class="hint" id="hitCheckMsg"></p>
+        </div>
+        </div>
+        <div class="tool" data-tool="clock">
         <section class="anal clk" id="clkCard" aria-labelledby="h-clk">
           <div class="spd-top"><h3 id="h-clk">Beat clock <span class="clk-trial">Trial</span></h3></div>
-          <p class="hint">One turn is one 8-count of the song, the 1 at the top. Each slice is a part of the dance. Drag a handle round the rim: the slice you make bigger plays slower and the one next to it faster, and the 8-count still lasts 8 counts, so the song stays in time. Tap a slice to go to it. It writes into the speed graph.</p>
+          <p class="how hint">One turn is one 8-count of the song, the 1 at the top. Each slice is a part of the dance. Drag a handle round the rim: the slice you make bigger plays slower and the one next to it faster, and the 8-count still lasts 8 counts, so the song stays in time. Tap a slice to go to it. It writes into the speed graph.</p>
           <div class="clk-nav">
             <button class="btn sm" id="clkPrev" aria-label="Previous 8-count">◀</button><b id="clkWhich">—</b><button class="btn sm" id="clkNext" aria-label="Next 8-count">▶</button>
             <span class="clk-parts" role="group" aria-label="How many parts"><span>Parts</span><button class="btn sm pchip" data-clkn="2" aria-pressed="false">2</button><button class="btn sm pchip" data-clkn="4" aria-pressed="true">4</button><button class="btn sm pchip" data-clkn="8" aria-pressed="false">8</button></span>
@@ -1313,21 +1410,40 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
           <div class="spd-acts"><button class="btn sm" id="clkUndo" disabled>Undo</button><button class="btn sm" id="clkEven">Back to the beat</button></div>
           <p class="hint" id="clkMsg"></p>
         </section>
-          <div class="field">
-            <label class="check"><input type="checkbox" id="origAudio"> Play the clip's own sound too</label>
-            <label class="check mv-only"><input type="checkbox" id="recBody"> Draw the skeleton on recorded takes</label>
-          </div>
-          <div class="row mv-only"><button class="btn sm" id="mvClip">Mirror and practise this clip (Body)</button></div>
-        </details>
+        </div>
+        <div class="tool" data-tool="compare">
+        <div class="anal lv2 mv-only" id="cmpCard">
+          <div class="cmprow mv-only" id="cmpTryRow"><span class="label">Compare a try</span><select id="cmpPick" class="txt" aria-label="Video of your try"></select><button class="btn sm" id="cmpGo">Compare</button></div>
+          <p class="hint mv-only" id="cmpOut"></p>
+        </div>
+        <div class="row mv-only"><button class="btn sm" id="mvClip">Practise in the full Body view</button></div>
+        </div>
       </section>
 
       <!-- SONG: 1 add the song · 2 its beat (check it, the 1, the click) and where it starts · 3 more options -->
       <section class="panel song" id="p-song" role="tabpanel" aria-labelledby="t-song" hidden>
+        <audio id="aud" preload="auto"></audio>
+        <div class="tool" data-tool="song">
         <div class="filebar">
           <span class="fname" id="audName">No song yet</span>
           <label class="btn file primary">Add song or video<input type="file" id="audFile"></label>
         </div>
-        <audio id="aud" preload="auto"></audio>
+        <p class="hint" id="songMsg">MP3, M4A or a video. For a video, only its sound is used.</p>
+        </div>
+        <div class="tool" data-tool="start">
+        <div class="field">
+          <div class="field-top"><label class="label" for="offset">Song starts at</label><span class="val" id="offOut">0:00.00</span></div>
+          <input type="range" id="offset" min="0" max="180" step="0.01" value="0">
+          <p class="how hint">The part of the song that plays when the dance starts.</p>
+        </div>
+        <div class="field"><span class="label">Fine-tune song start</span>
+          <div class="nudges">
+            <button class="btn sm" data-o="-1">−1s</button><button class="btn sm" data-o="-0.1">−0.1</button><button class="btn sm" data-o="-0.02">−0.02</button>
+            <button class="btn sm" data-o="0.02">+0.02</button><button class="btn sm" data-o="0.1">+0.1</button><button class="btn sm" data-o="1">+1s</button>
+          </div>
+          </div>
+        </div>
+        <div class="tool" data-tool="beat">
         <div class="anal" id="songCard" hidden>
           <div class="subhead"><h3>Beat</h3><span class="hint" id="songDet"></span></div>
           <div class="row" id="songCands"></div>
@@ -1340,23 +1456,9 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
           <p class="hint" id="beatCheckMsg"></p>
           <ul class="warnlist" id="songWarn"></ul>
           <p class="hint" id="riddimMsg"></p>
-          <p class="hint ear">Turn on the click and play. On the beat: if the clicks don't sit on the kick, try another tempo or shift by half a beat. On the riddim: a low click for each kick or bass hit, a high one for each snare, clap or rim; this is what the ball lands on. Your ear decides.</p>
+          <p class="how hint ear">Turn on the click and play. On the beat: if the clicks don't sit on the kick, try another tempo or shift by half a beat. On the riddim: a low click for each kick or bass hit, a high one for each snare, clap or rim; this is what the ball lands on. Your ear decides.</p>
         </div>
-        <p class="hint" id="songMsg">MP3, M4A or a video. For a video, only its sound is used.</p>
-        <div class="field">
-          <div class="field-top"><label class="label" for="offset">Song starts at</label><span class="val" id="offOut">0:00.00</span></div>
-          <input type="range" id="offset" min="0" max="180" step="0.01" value="0">
-          <p class="hint">The part of the song that plays when the dance starts. Fine-tune it under More options.</p>
-        </div>
-        <details class="more" data-more="song">
-          <summary>More options <span>fine-tune the start, fix or redo the beat, song speed</span></summary>
-          <div class="field"><span class="label">Fine-tune song start</span>
-          <div class="nudges">
-            <button class="btn sm" data-o="-1">−1s</button><button class="btn sm" data-o="-0.1">−0.1</button><button class="btn sm" data-o="-0.02">−0.02</button>
-            <button class="btn sm" data-o="0.02">+0.02</button><button class="btn sm" data-o="0.1">+0.1</button><button class="btn sm" data-o="1">+1s</button>
-          </div>
-          </div>
-          <div class="field"><span class="label">The beat</span>
+        <div class="field"><span class="label">The beat</span>
           <div class="row">
             <button class="btn sm" id="beatHalf">Shift beat ½</button>
             <button class="btn sm" id="beatUseDet">Use detected beat</button>
@@ -1364,25 +1466,35 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
             <button class="btn ghost sm" id="beatClear">Clear beat</button>
           </div>
           </div>
-          <div class="field">
+        </div>
+        <div class="tool" data-tool="songspeed">
+        <div class="field">
             <div class="field-top"><label class="label" for="aRate">Song speed</label><span class="val" id="aRateOut">×1.00</span></div>
             <input type="range" id="aRate" min="0.5" max="1.5" step="0.01" value="1">
-            <p class="hint">Also changes the pitch. Usually only the clip speed needs changing.</p>
+            <p class="how hint">Also changes the pitch. Usually only the clip speed needs changing.</p>
           </div>
-        </details>
+        </div>
       </section>
 
       <!-- TEMPO: 2 beat cues, the two tempos and the match · 3 more options (sound delay, clearing) -->
       <section class="panel" id="p-tempo" role="tabpanel" aria-labelledby="t-tempo" hidden>
-        <div class="field" id="cueBox">
-          <div class="subhead"><span class="label">Beat cues</span>
-            <div class="seg" id="bvSeg" role="group" aria-label="Beat cues" style="grid-template-columns:repeat(3,auto)">
-              <button data-bv="off" aria-pressed="false" style="padding:0 12px">Off</button>
-              <button data-bv="calm" aria-pressed="false" style="padding:0 12px">Count</button>
-              <button data-bv="ball" aria-pressed="true" style="padding:0 12px">Ball</button>
-            </div></div>
-          <p class="hint">Ball: over the video, the left ball lands on each hit of the riddim (big amber ring for a kick or bass hit, white for a snare, clap or rim) and the right ball lands on each of the dancer's hits (it appears once they're found: Find hits in the Clip tab, or body tracking). Watch it fall to see the hit coming. When both land together, a line joins them. Count shows 1 2 3 4 under the video. When the app isn't sure, the cues go dim with a "?".</p>
+        <div class="tool" data-tool="match">
+        <div class="readout">
+          <div class="d"><span class="label">Dance now</span><span class="num" id="dEff">—</span></div>
+          <span class="vs">BPM</span>
+          <div class="s"><span class="label">Song now</span><span class="num" id="sEff">—</span></div>
         </div>
+        <div class="row" style="justify-content:space-between">
+          <span class="chip idle" id="verdict">Needs both tempos</span>
+        </div>
+        <p class="fitmini" id="clipFit"></p>
+        <div class="row" id="speedSug" hidden></div>
+        <div class="matchbtns">
+          <button class="btn" data-m="0.5" disabled><span>Half-time</span><b>—</b><small>&nbsp;</small></button>
+          <button class="btn" data-m="1" disabled><span>Beat for beat</span><b>—</b><small>&nbsp;</small></button>
+          <button class="btn" data-m="2" disabled><span>Double-time</span><b>—</b><small>&nbsp;</small></button>
+        </div>
+        <p class="how hint">Tap along while it plays: steps on the dance, beat on the song (start on a 1). Pick a match to set the clip speed.</p>
         <div class="pair">
           <div class="field">
             <label class="label" for="dBpm">Dance BPM</label>
@@ -1393,24 +1505,23 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
             <div class="bpm"><input type="number" id="sBpm" min="40" max="250" step="0.1" placeholder="—" inputmode="decimal"><button class="btn" id="sTap">Tap beat</button><button class="btn ghost" id="sClear">Clear</button></div>
           </div>
         </div>
-        <div class="row" style="justify-content:space-between">
-          <span class="chip idle" id="verdict">Needs both tempos</span>
+        <div class="field"><span class="label">Clear</span>
+            <div class="row" style="gap:6px"><button class="btn ghost" id="tClear">Clear both tempos</button><button class="btn ghost" id="tAll">Clear all tracking</button></div>
+            <p class="how hint">Your last tap sets where the count starts. The blue (dance) and orange (song) beats show under the video. Jersey club usually sits around 130–145 BPM.</p>
+          </div>
         </div>
-        <div class="readout">
-          <div class="d"><span class="label">Dance now</span><span class="num" id="dEff">—</span></div>
-          <span class="vs">BPM</span>
-          <div class="s"><span class="label">Song now</span><span class="num" id="sEff">—</span></div>
+        <div class="tool" data-tool="cues">
+        <div class="field" id="cueBox">
+          <div class="subhead"><span class="label">Beat cues</span>
+            <div class="seg" id="bvSeg" role="group" aria-label="Beat cues" style="grid-template-columns:repeat(3,auto)">
+              <button data-bv="off" aria-pressed="false" style="padding:0 12px">Off</button>
+              <button data-bv="calm" aria-pressed="false" style="padding:0 12px">Count</button>
+              <button data-bv="ball" aria-pressed="true" style="padding:0 12px">Ball</button>
+            </div></div>
+          <p class="how hint">Ball: over the video, the left ball lands on each hit of the riddim (big amber ring for a kick or bass hit, white for a snare, clap or rim) and the right ball lands on each of the dancer's hits (it appears once they're found: Clip → Dance hits, or body tracking). Watch it fall to see the hit coming. When both land together, a line joins them. Count shows 1 2 3 4 under the video. When the app isn't sure, the cues go dim with a "?".</p>
         </div>
-        <p class="fitmini" id="clipFit"></p>
-        <div class="row" id="speedSug" hidden></div>
-        <div class="matchbtns">
-          <button class="btn" data-m="0.5" disabled><span>Half-time</span><b>—</b><small>&nbsp;</small></button>
-          <button class="btn" data-m="1" disabled><span>Beat for beat</span><b>—</b><small>&nbsp;</small></button>
-          <button class="btn" data-m="2" disabled><span>Double-time</span><b>—</b><small>&nbsp;</small></button>
         </div>
-        <p class="hint">Tap along while it plays: steps on the dance, beat on the song (start on a 1). Pick a match to set the clip speed.</p>
-        <details class="more" data-more="tempo">
-          <summary>More options <span>sound delay for Bluetooth, clear tempos and tracking</span></summary>
+        <div class="tool" data-tool="delay">
         <div class="field" id="delayBox">
           <div class="field-top"><span class="label">Sound delay</span><span class="val" id="delayOut">0 ms</span></div>
           <div class="seg" id="delaySeg" role="group" aria-label="Sound delay" style="grid-template-columns:repeat(3,auto)">
@@ -1420,17 +1531,14 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
           </div>
           <input type="range" id="delay" min="-100" max="400" step="5" value="0" aria-label="Sound delay in milliseconds">
           <div class="row"><button class="btn sm" id="delayTest" aria-pressed="false">Check it</button><canvas id="delayCv" class="delaycv" aria-hidden="true" hidden></canvas></div>
-          <p class="hint" id="delayHint">Bluetooth headphones and speakers play sound later than the screen shows it (often 150–250 ms). This shifts the ball and the dancer video to match what you hear. Check it: a click plays and the ball should land on it; move the slider until it does.</p>
+          <p class="how hint" id="delayHint">Bluetooth headphones and speakers play sound later than the screen shows it (often 150–250 ms). This shifts the ball and the dancer video to match what you hear. Check it: a click plays and the ball should land on it; move the slider until it does.</p>
         </div>
-          <div class="field"><span class="label">Clear</span>
-            <div class="row" style="gap:6px"><button class="btn ghost" id="tClear">Clear both tempos</button><button class="btn ghost" id="tAll">Clear all tracking</button></div>
-            <p class="hint">Your last tap sets where the count starts. The blue (dance) and orange (song) beats show under the video. Jersey club usually sits around 130–145 BPM.</p>
-          </div>
-        </details>
+        </div>
       </section>
 
       <!-- MOVES -->
       <section class="panel" id="p-moves" role="tabpanel" aria-labelledby="t-moves" hidden>
+        <div class="tool" data-tool="moves">
         <div class="field">
           <div class="subhead"><h3>Cut a move</h3><button class="btn ghost sm" id="cutReset" disabled>Reset</button></div>
           <div class="chips srcChips" aria-label="Video to cut from"></div>
@@ -1439,26 +1547,23 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
             <button class="btn" id="markOut" disabled>End here<small id="markOutVal">—</small></button>
             <button class="btn primary" id="saveMove" disabled>Save</button>
           </div>
-          <p class="hint">Scrub or play the clip, tap "Start here" at the first step and "End here" at the last, then save.</p>
+          <p class="how hint">Scrub or play the clip, tap "Start here" at the first step and "End here" at the last, then save.</p>
         </div>
         <div class="field">
           <div class="subhead"><h3>Your moves</h3></div>
           <div class="chips" id="patFilter" role="group" aria-label="Show moves by hip pattern" hidden></div>
           <ul class="list" id="moveList"></ul>
-          <div class="empty-note" id="moveEmpty">Saved moves show here. Tap + to add one to the routine, then arrange it in the Routine tab.</div>
+          <div class="empty-note" id="moveEmpty">Saved moves show here. Tap + to add one to the routine.</div>
+        </div>
         </div>
       </section>
 
       <!-- ROUTINE: 2 your moves, the routine, beat fit · 3 more options (music and its timing, move speed, fade, checks) -->
       <section class="panel" id="p-routine" role="tabpanel" aria-labelledby="t-routine" hidden>
-        <div class="field">
-          <div class="subhead"><h3>Your moves</h3><span class="hint">Tap to add · drag down to place</span></div>
-          <div class="tray" id="tray"></div>
-          <div class="empty-note" id="trayEmpty">Cut some moves in the Moves tab first.</div>
-        </div>
+        <div class="tool" data-tool="arrange">
         <div class="field" id="seqWrap">
           <div class="subhead rt-head"><h3>Routine</h3><span class="hint" id="seqLen"></span><div class="row rt-hacts"><button class="btn ghost sm" id="fitAll" disabled>Fit all to beat</button><button class="btn ghost sm" id="seqClear" disabled>Clear</button></div></div>
-          <p class="hint" id="fitHint" hidden>Set the song BPM in the Tempo tab to fit moves to the beat.</p>
+          <p class="hint" id="fitHint" hidden>Set the song BPM (Song → Match tempo) to fit moves to the beat.</p>
           <div class="tl" id="seqBar" hidden><div class="tl-blocks" id="seqBlocks"></div><canvas class="tl-canvas" id="seqCanvas"></canvas><i class="tl-head" id="seqHead"></i></div>
           <div class="rtl" id="rtlWrap" hidden>
             <div class="tle tall"><canvas id="rtlCanvas" role="img" aria-label="The routine as a timeline over the song's beats. Drag a move to a new place, tap it to pick it, drag the white tabs on its ends to trim, pinch to zoom."></canvas></div>
@@ -1473,15 +1578,22 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
               <button class="btn sm ghost" id="rtlCutCancel">Cancel</button>
             </div>
             <div class="rtl-opts"><label class="check"><input type="checkbox" id="rtlSnap" checked> Snap to beat</label><span class="hint" id="rtlMsg" aria-live="polite"></span></div>
-            <p class="hint rtl-help" id="seqHint" hidden><b>Drag</b> a move to reorder · <b>tap</b> to pick it · drag its <b>white tabs</b> to trim · <b>pinch</b> to zoom. <b>Cut a moment</b> marks a stretch to cut out, even across moves.</p>
+            <p class="how hint rtl-help" id="seqHint" hidden><b>Drag</b> a move to reorder · <b>tap</b> to pick it · drag its <b>white tabs</b> to trim · <b>pinch</b> to zoom. <b>Cut a moment</b> marks a stretch to cut out, even across moves.</p>
             <div class="rtl-inspect" id="rtlInspect" hidden></div>
           </div>
-          <div class="empty-note drop" id="seqEmpty">Drop moves here, or tap them above. Use them in any order, as many times as you like.</div>
+          <div class="empty-note drop" id="seqEmpty">Tap a move below to add it. Use them in any order, as many times as you like.</div>
           <details class="more" data-more="list">
             <summary>List view <span>the same moves as a list: drag ⠿ to reorder</span></summary>
             <ol class="list" id="seqList"></ol>
           </details>
         </div>
+        <div class="field">
+          <div class="subhead"><h3>Your moves</h3><span class="hint">Tap to add · drag down to place</span></div>
+          <div class="tray" id="tray"></div>
+          <div class="empty-note" id="trayEmpty">No moves yet. Open <b>Cut moves</b> above, or use Snip while you watch.</div>
+        </div>
+        </div>
+        <div class="tool" data-tool="fit">
         <section class="fitcard" id="fitCard" hidden aria-labelledby="h-fit">
           <div class="subhead"><h3 id="h-fit">Beat fit</h3>
             <div class="seg" role="group" aria-label="Timing" style="grid-template-columns:auto auto">
@@ -1501,10 +1613,10 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
           <div class="row"><button class="btn primary" id="alignBtn">Align moves to the beat</button><button class="btn ghost sm" id="alignClear">Remove alignment</button></div>
           <div class="prog" id="alignProg" hidden><i></i></div>
           <p class="hint" id="fitMsg"></p>
-          <p class="hint">Score = Beat Alignment Score: how close each dance hit lands to a beat or an "and" (100% means every hit is on one; the ms figure is the typical miss). Aligning nudges each move's speed between hits so they land there, favouring the 1 of the bar. The off-beat check takes the best version and moves the song a quarter beat, right between the targets; it should score clearly lower, otherwise the score isn't telling you much.</p>
+          <p class="how hint">Score = Beat Alignment Score: how close each dance hit lands to a beat or an "and" (100% means every hit is on one; the ms figure is the typical miss). Aligning nudges each move's speed between hits so they land there, favouring the 1 of the bar. The off-beat check takes the best version and moves the song a quarter beat, right between the targets; it should score clearly lower, otherwise the score isn't telling you much.</p>
         </section>
-        <details class="more" data-more="routine">
-          <summary>More options <span>routine music and its timing, move speed, fade, sync check, blind test</span></summary>
+        </div>
+        <div class="tool" data-tool="music">
         <div class="field song">
           <div class="subhead"><h3>Routine music</h3><button class="btn ghost sm" id="rCopy">Copy from Song tab</button></div>
           <div class="filebar">
@@ -1528,12 +1640,17 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
             <button class="btn sm" data-rboth="-2">−2s</button><button class="btn sm" data-rboth="-1">−1s</button><button class="btn sm" data-rboth="-0.5">−½s</button>
             <button class="btn sm" data-rboth="0.5">+½s</button><button class="btn sm" data-rboth="1">+1s</button><button class="btn sm" data-rboth="2">+2s</button>
           </div>
-          <p class="hint" id="rbothMsg">Starts the dance and the song earlier (−) or later (+) together, so every move stays on the same part of the music. A speed graph or aligned moves stay exactly where they are.</p>
+          <p class="how hint">Starts the dance and the song earlier (−) or later (+) together, so every move stays on the same part of the music.</p>
+          <p class="hint" id="rbothMsg"></p>
         </div>
         <div class="field song">
           <div class="field-top"><label class="label" for="rARate">Song speed</label><span class="val" id="rARateOut">×1.00</span></div>
           <input type="range" id="rARate" min="0.5" max="1.5" step="0.01" value="1">
         </div>
+        <label class="check"><input type="checkbox" id="rFade" checked> Fade the song out at the end of a recording</label>
+        <p class="how hint">These only apply to the routine, so the sound stays the same however you tweak single clips.</p>
+        </div>
+        <div class="tool" data-tool="mspeed">
         <div class="field clip">
           <span class="label">Moves speed</span>
           <div class="seg" role="group" aria-label="How move speed is set">
@@ -1551,16 +1668,16 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
           </div>
           <p class="hint" id="spdEachHint" hidden>Tap a move in the routine to set its speed. Each move shows its speed next to its length.</p>
         </div>
-        <label class="check"><input type="checkbox" id="rFade" checked> Fade the song out at the end of a recording</label>
-        <p class="hint">These only apply to the routine, so the sound stays the same however you tweak single clips.</p>
+        </div>
+        <div class="tool" data-tool="checks">
         <div class="field">
           <div class="subhead"><h3>Checks</h3></div>
           <div class="row"><button class="btn" id="syncBtn">Sync check</button><button class="btn" id="blindBtn">Make blind test</button></div>
-          <p class="hint">Sync check plays a few seconds and measures how far sound and picture drift apart on this phone. The blind test records three versions (aligned, constant speed, deliberately off) under shuffled letters for dancers to rate without knowing which is which.</p>
+          <p class="how hint">Sync check plays a few seconds and measures how far sound and picture drift apart on this phone. The blind test records three versions (aligned, constant speed, deliberately off) under shuffled letters for dancers to rate without knowing which is which.</p>
           <div class="note" id="syncOut" hidden></div>
           <div class="blind" id="blindBox" hidden></div>
         </div>
-        </details>
+        </div>
       </section>
     </div>
   </div>
@@ -4009,7 +4126,7 @@ function editor(x,m,i,li){
   const pt=el('button','btn sm','▶ This'); pt.addEventListener('click',()=>playRange(segStart(i,L()),segStart(i+1,L())));
   const rs=el('button','btn sm','Reset'); rs.addEventListener('click',()=>{x.s=m.s;x.e=m.e;renderMoves();updateTrim()});
   const du=el('button','btn sm','Duplicate'); du.addEventListener('click',()=>dupSeq(i));
-  const fb=el('button','btn sm','Fit to beat'); fb.disabled=!beatLen(); fb.title=beatLen()?'Trim the end so this move lasts a whole number of beats':'Set the song BPM in the Tempo tab first';
+  const fb=el('button','btn sm','Fit to beat'); fb.disabled=!beatLen(); fb.title=beatLen()?'Trim the end so this move lasts a whole number of beats':'Set the song BPM under Song → Match tempo first';
   fb.addEventListener('click',()=>{if(fitEntry(x)){renderMoves();updateTrim();showFrame(m.src,x.e-0.03)}});
   acts.append(pj,pt,fb,rs,du);
   box.append(mk('Start','s'),mk('End','e'));
@@ -4109,6 +4226,7 @@ function showTab(t,focus,opt){
   /* the speed graph lives in Clip; in Routine it's lent to the picked move's panel */
   try{if(t.id==='t-routine')rtlInspector();else spdHost(null)}catch(e){}
   try{localStorage.setItem('rs-tab',t.id)}catch(e){}
+  try{shellSync()}catch(e){}   /* (not there yet while the app starts) */
 }
 tabs.forEach((t,i)=>{
   t.addEventListener('click',()=>showTab(t));
@@ -4937,7 +5055,7 @@ function renderSongCard(){
     b.addEventListener('click',()=>{if(i===0)return;so.forceBpm=c.bpm;so.beatShift=0;so.confirmed=false;S.beatSrc='detected';$('#songDet').textContent='Re-finding the beat…';analyzeSongObj(so,true)});box.append(b)});
   const w=$('#songWarn'); w.textContent='';
   const warn=t=>w.append(el('li',null,t));
-  if(an.conf<0.35)warn('The tempo is unclear here (weak or irregular kick). Check it with the click, or tap it in the Tempo tab.');
+  if(an.conf<0.35)warn('The tempo is unclear here (weak or irregular kick). Check it with the click, or tap it under Match tempo.');
   if(!so.confirmed&&an.conf>=0.5&&(an.phaseConf??1)<0.2)warn("Not sure whether the beat is here or half a beat later (the kick doesn't settle it). Tap to check, or listen with the click.");
   if(!so.confirmed&&an.candidates&&an.candidates.some(c=>c.score>=0.85&&(Math.abs(c.bpm/an.bpm-4/3)<0.03||Math.abs(c.bpm/an.bpm-3/4)<0.03)))warn('A 3-3-2 rhythm (like the dembow) can make a tempo 4/3 off look strong. If the clicks drift against the kick, try the other number, or Tap to check.');
   if(an.downConf<0.15&&so.oneAt==null)warn('Not sure which beat is the 1 of the bar. Press "This is the 1" on a 1 while it plays.');
@@ -5037,7 +5155,7 @@ const hMsg=(t,ok)=>{const m=$('#hitCheckMsg');m.textContent=t||'';m.classList.to
 function clearBeat(so,quiet){
   if(!so)return; so.cleared=true; so.confirmed=false; so.oneAt=null;
   if(so===S.mainSong&&S.beatSrc!=='tapped')clearSong();
-  if(!quiet)bMsg('Beat tracking cleared: no beat grid, lights, click or fit for this song. Tap a tempo in the Tempo tab, or find the beat again.');
+  if(!quiet)bMsg('Beat tracking cleared: no beat grid, lights, click or fit for this song. Tap a tempo under Match tempo, or find the beat again.');
   renderSongCard(); updateMatch(); scheduleFit();
 }
 $('#beatClear').addEventListener('click',()=>clearBeat(S.mainSong));
@@ -5105,7 +5223,7 @@ $('#hitCheck').addEventListener('click',()=>{
   hitTaps.reset();
   const H=hitsOf(n).map(b=>b.t), near=T.filter(t=>H.some(h=>Math.abs(h-t)<0.12)).length, fr=near/T.length;
   if(fr>=0.7){n.motion.confirmed=true;hMsg('✓ '+near+' of '+T.length+' taps landed on a detected hit.',true)}
-  else{n.motion.confirmed=false;hMsg('Only '+near+' of '+T.length+' taps landed near a detected hit, so the hits for this clip may be off. You can clear them, or tap the dance tempo in the Tempo tab instead.')}
+  else{n.motion.confirmed=false;hMsg('Only '+near+' of '+T.length+' taps landed near a detected hit, so the hits for this clip may be off. You can clear them, or tap the dance tempo under Song → Match tempo instead.')}
   renderDance(); scheduleFit();
 });
 
@@ -5154,7 +5272,7 @@ function drawBody(){
   /* Show Upper / Legs (with the cut-out): only that half of the skeleton too */
   const part=S.cutOn&&RB.hasCutout(B)?S.cutPart:'all';
   if(cmpB&&S.cmpShow==='prev')RB.draw(c,cmpB,ft,RB.containRect(w,h,el.videoWidth||cmpB.w,el.videoHeight||cmpB.h),{dance:'#FFB347',hips:'#FFB347',hipPath:false,meter:false,tiltGuide:false,feet:false,part});
-  const meterOn=$('#hipShow').checked&&!(S.beatView==='ball'&&S.hasA)&&!(PR.on&&PR.mode!=='split'),resB=(($('#dock')&&!$('#dock').hidden)?$('#dock').getBoundingClientRect().height+20:0)*dpr,bRect=RB.containRect(w,h,el.videoWidth||B.w,el.videoHeight||B.h);
+  const meterOn=$('#hipShow').checked&&!(S.beatView==='ball'&&S.hasA)&&!(PR.on&&PR.mode!=='split'),resB=dockOver(20)*dpr,bRect=RB.containRect(w,h,el.videoWidth||B.w,el.videoHeight||B.h);
   if($('#bodyShow').checked&&S.cmpShow!=='prev')LOOK.drawBody(c,B,ft,bRect,{part,hipPath:$('#hipShow').checked,meter:meterOn&&!mir,tiltGuide:$('#hipShow').checked&&!(PR.on&&PR.mode!=='split'),reserveBottom:resB},dpr);
   /* Both: the previous skeleton thinner and on top, so the two can be seen where they differ */
   if(cmpB&&S.cmpShow==='both')RB.draw(c,cmpB,ft,RB.containRect(w,h,el.videoWidth||cmpB.w,el.videoHeight||cmpB.h),{dance:'#FFB347',hips:'#FFB347',hipPath:false,meter:false,tiltGuide:false,feet:false,lwScale:0.5,ends:false,part});
@@ -5255,7 +5373,7 @@ function drawGroup(c,B,t,w,h,dpr,el){
   const D=Pos.map(([x,z],k)=>{const X=x*d,Z=Math.max(0,z)*d;return {k,x,z,X,Z,kk:Fd/(Fd+Z),m:mirOf(k)}});
   const G=(q,px,py)=>[(q.X+(q.m?R.cx-px:px-R.cx))*q.kk,fy-(fy-py)*q.kk-(1-q.kk)*L];
   let gx0=1e9,gx1=-1e9,gy0=1e9,gy1=-1e9;for(const q of D)for(const px of [bx0,bx1])for(const py of [by0,by1]){const g=G(q,px,py);gx0=Math.min(gx0,g[0]);gx1=Math.max(gx1,g[0]);gy0=Math.min(gy0,g[1]);gy1=Math.max(gy1,g[1])}
-  const dock=$('#dock'),resB=(dock&&!dock.hidden?dock.getBoundingClientRect().height+16:0)*dpr,pad=14*dpr,top=26*dpr,side=52*dpr;   /* clear of the full-screen button */
+  const resB=dockOver(16)*dpr,pad=14*dpr,top=26*dpr,side=52*dpr;   /* clear of the full-screen button */
   const s=Math.min((w-2*side)/(gx1-gx0),(h-top-resB-pad)/(gy1-gy0));
   const ox=(w-(gx1-gx0)*s)/2-gx0*s,oy=top-gy0*s+Math.max(0,(h-top-resB-pad-(gy1-gy0)*s)/2);
   /* floor: the front line, and the back when there are rows */
@@ -5593,9 +5711,12 @@ $('#tapPad').addEventListener('pointerdown',e=>{
   const k=Math.abs(err)<=0.035?'perfect':Math.abs(err)<=0.07?'good':'off';
   $('#tapPad').className='tappad '+k; $('#tapBig').textContent=k==='perfect'?'Perfect':k==='good'?'Good':err<0?'Early':'Late';
 });
-$('#tapUse').addEventListener('click',()=>{const ms=+$('#tapUse').dataset.ms;if(isFinite(ms)){setDelay(ms,true);$('#tapUseRow').hidden=true;$('#tapScore').textContent+=` Sound delay set to ${ms} ms (change it under Tempo → More options).`}});
+$('#tapUse').addEventListener('click',()=>{const ms=+$('#tapUse').dataset.ms;if(isFinite(ms)){setDelay(ms,true);$('#tapUseRow').hidden=true;$('#tapScore').textContent+=` Sound delay set to ${ms} ms (change it under Song → Sound delay).`}});
 
 /* ---------- quick controls on the video ---------- */
+/* how much of the video's bottom the switches and the play bar cover (px): nothing normally, as they sit under it; in full
+   screen everything from the top of the switches down */
+function dockOver(gap){const pin=document.querySelector('.pin.fs');if(!pin)return 0;const r=$('#viewRow').getBoundingClientRect(),s=$('#stage').getBoundingClientRect(),l=$('#cardLane'),lt=l.hidden||!l.classList.contains('ovfs')?1e9:l.getBoundingClientRect().top;return r.height?Math.max(0,s.bottom-Math.min(r.top,lt))+(gap||0):0}
 S.cutOn=false; S.cutBg='dark'; try{S.everPlayed=localStorage.getItem('rs-played')==='1'}catch(e){}
 try{S.cutBg=localStorage.getItem('rs-cutbg')||'dark'}catch(e){}
 S.cutPart='all';try{const cp=localStorage.getItem('rs-cutpart');if(cp==='upper'||cp==='legs')S.cutPart=cp}catch(e){}
@@ -5633,7 +5754,7 @@ $$('#dkBg button').forEach(b=>b.addEventListener('click',()=>{try{localStorage.s
 /* get started: three steps for a new project */
 function startUpdate(){
   const v=!!S.hasV, so=!!S.mainSong, played=!!S.everPlayed, card=$('#startCard');
-  card.hidden=(v&&so&&played)||!!S.seq.length;
+  card.hidden=(v&&so)||!!S.seq.length;card.classList.toggle('one',v);
   $('#st1').className=v?'done':'next'; $('#st2').className=so?'done':(v?'next':''); $('#st3').className=played?'done':(v&&so?'next':'');
   $('#st1 .go').hidden=v; $('#st2 .go').hidden=so; $('#stPlay').hidden=!(v&&so)||played;
 }
@@ -6200,18 +6321,16 @@ function cardsOverlay(){try{cardsLane()}catch(e){}const show=S.hasV&&CARDS.dance
   if(CARDS.dancer)cardsOnDancer(x,w,h,dpr,o,L,i)}
 /* the card lane: a band under the video like a play bar; the next moves slide in from the right to the now line, spaced
    by time (never overlapping), with a bar under each for how long the move lasts; tap a card to go there */
-function laneOn(){return S.hasV&&CARDS.on&&CARDS.track&&!(PR.on&&PR.mode==='ghost')}
+function laneOn(){return S.hasV&&!(SHELL.edit&&innerWidth<=860)&&CARDS.on&&CARDS.track&&!(PR.on&&PR.mode==='ghost')}
 /* where the lane goes, so it's always next to the clip:
    - normal: in the page, straight under the video;
    - Worldline (the clip is small in the corner): on the player, beside the clip, its bottom level with the clip's;
-   - full screen: on the player just above the play bar (down to the bottom edge when the controls hide), the
-     dock lifted above it */
-function lanePlace(cv,on){const st=$('#stage'),dock=$('#dock'),tr=document.querySelector('.transport');if(!st)return;
+   - full screen: on the player just above the switches and the play bar (down to the bottom edge when the controls hide) */
+function lanePlace(cv,on){const st=$('#stage'),tr=document.querySelector('.transport');if(!st)return;
   const pin=st.closest('.pin'),fs=!!(pin&&pin.classList.contains('fs')),wl=PR.on&&PR.mode==='world';
   const mode=!on?'flow':wl?'world':fs?'fs':'flow';
   if(mode!==CARDS.laneMode){CARDS.laneMode=mode;if(mode==='flow'){if(cv.parentNode!==st.parentNode||cv.previousElementSibling!==st)st.after(cv)}else if(cv.parentNode!==st)st.appendChild(cv);
     cv.classList.toggle('ov',mode!=='flow');cv.classList.toggle('ovfs',mode==='fs');for(const k of ['left','top','width','height'])cv.style[k]=''}
-  if(dock){const want=mode==='fs'&&!pin.classList.contains('idle');if(!want&&dock.style.bottom)dock.style.bottom=''}
   if(mode==='flow')return;
   const s=st.getBoundingClientRect();if(!s.width)return;let L,T,W,H;
   if(mode==='world'){const b=v.getBoundingClientRect(),R=RB.containRect(b.width,b.height,v.videoWidth||9,v.videoHeight||16);
@@ -6219,8 +6338,7 @@ function lanePlace(cv,on){const st=$('#stage'),dock=$('#dock'),tr=document.query
     for(const e of st.querySelectorAll('.fsbtn')){if(e.hidden)continue;const r=e.getBoundingClientRect();if(r.width&&r.right-s.left>pr)btn=Math.max(btn,r.bottom-s.top)}
     L=Math.round(pr+8);W=Math.round(s.width-8-L);T=Math.round(Math.max(btn+6,pb-108));H=Math.round(Math.max(100,pb-T))}
   else{const idle=pin.classList.contains('idle'),tt=tr?tr.getBoundingClientRect().top-s.top:s.height;H=Math.round(Math.min(108,Math.max(92,s.height*0.14)));
-    L=10;W=Math.round(s.width-20);T=Math.round((idle?s.height-10:Math.min(s.height-10,tt+18))-H);
-    if(dock&&!idle)dock.style.bottom=Math.round(s.height-T+6)+'px'}
+    L=10;W=Math.round(s.width-20);T=Math.round((idle?s.height-10:Math.min(s.height-10,tt+18))-H);}
   const px=n=>n+'px';if(cv.style.left!==px(L))cv.style.left=px(L);if(cv.style.top!==px(T))cv.style.top=px(T);if(cv.style.width!==px(W))cv.style.width=px(W);if(cv.style.height!==px(H))cv.style.height=px(H)}
 function cardsLane(){const cv=$('#cardLane');if(!cv)return;const on=laneOn()&&CARDS.list.length>0;if(cv.hidden===on)cv.hidden=!on;lanePlace(cv,on);if(!on)return;
   const dpr=Math.min(2,window.devicePixelRatio||1),r=cv.getBoundingClientRect(),w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);if(!w||!h)return;
@@ -6271,7 +6389,7 @@ function initCards(){const btn=$('#dkCards');if(btn)btn.addEventListener('click'
   const row=$('#cardRow');if(row)['touchstart','wheel','pointerdown'].forEach(ev=>row.addEventListener(ev,()=>{CARDS.touch=performance.now()},{passive:true}));
   setInterval(()=>{try{cardsUI();cardsTick()}catch(e){}},250)}
 function prCards(c,B,hits,vt,rate,w,h,dpr,lead){
-  const dock=$('#dock'),resB=(dock&&!dock.hidden?dock.getBoundingClientRect().height+14:8)*dpr;
+  const resB=(dockOver(14)||8)*dpr;
   const ch=Math.min(h*0.17,92*dpr),cw=ch*0.66,y1=h-resB,y0=y1-ch,x0=12*dpr+cw*0.5,span=Math.max(3,lead*2.5),X1=w-10*dpr-cw*0.5;
   c.save();
   /* the track and the now line */
@@ -6324,7 +6442,7 @@ function prWorld(c,w,h,dpr,B,vt){
   const TR=[[15,'#7FD3FF'],[16,'#7FD3FF'],[27,'#FF7FB2'],[28,'#FF7FB2']];
   for(const [j,col] of TR){let prev=null;for(let t=vt-WL_PAST;t<=vt+WL_NEXT;t+=1/30){const Q=RB.poseAt(B,t);if(!Q||Q[j][2]<0.5){prev=null;continue}const p=P3([Q[j][0]*W,Q[j][1]*H],t);if(prev)line(prev,p,col,1.8*dpr,t<vt?0.75:0.4,t>vt?[3*dpr,4*dpr]:null);prev=p}}
   c.save();c.fillStyle='rgba(243,241,236,.55)';c.font=`700 ${Math.round(10*dpr)}px Figtree,sans-serif`;c.textAlign='right';c.textBaseline='bottom';
-  const dock=$('#dock'),resB=(dock&&!dock.hidden?dock.getBoundingClientRect().height+14:8)*dpr;
+  const resB=(dockOver(14)||8)*dpr;
   c.fillText('PAST SOLID · NEXT DASHED · KEY MOVES AMBER'+(PR.myRun&&PR.last&&PR.last.samples.length?' · YOU GREEN':''),w-10*dpr,h-resB);c.restore();
 }
 /* your live pose (camera) put on the dancer's now pose: hips on hips, same torso length */
@@ -6524,7 +6642,7 @@ function refreshFit(){
   const cf=$('#clipFit');
   if(S.hasV&&!routineOn()){
     const g=segs()[0]||{src:S.cur,s:S.cIn,e:clipEnd(),r:S.vr}, f=fitOf([g],liveGrid(),S.offset,S.ar,0);
-    cf.textContent=f&&f.all?'Beat fit for this clip: '+pct(f.all.bas)+' · hits miss by about '+Math.round(f.all.errMs)+' ms':(srcById(S.cur)&&srcById(S.cur).motion?'':'Find dance hits (Clip tab) to see how well this clip fits the beat.');
+    cf.textContent=f&&f.all?'Beat fit for this clip: '+pct(f.all.bas)+' · hits miss by about '+Math.round(f.all.errMs)+' ms':(srcById(S.cur)&&srcById(S.cur).motion?'':'Find dance hits (Clip → Dance hits) to see how well this clip fits the beat.');
   } else cf.textContent='';
   drawHitStrip(); suggestSpeed();
 }
@@ -6820,7 +6938,7 @@ function spdBeatSrc(T){const out=[];if(!T||!T.g)return out;const tot=segLen(T.g)
   const G=liveGrid();if(!G||routineOn())return out;for(const b of G.beats){const o=(b-S.offset)/S.ar;if(o<0||o>tot)continue;out.push(toSrc(T.g,o))}return out}
 function spdEnsure(n){if(!n.curve)n.curve={on:false,pts:[]};return n.curve}
 function spdPush(){const T=spdT(),n=T&&T.h;if(!n)return;spdEnsure(n);
-  if(T.mv&&n.warp){delete n.warp;delete n.warpR;$('#spdNote').textContent='This move was aligned to the beat: its speed graph replaces that alignment (Undo brings it back only by aligning again).'}
+  if(T.mv&&n.warp){delete n.warp;delete n.warpR;recMsg('This move was aligned to the beat: its speed graph replaces that alignment (Undo brings it back only by aligning again).')}
   SPD.undo.push(JSON.stringify(n.curve));if(SPD.undo.length>40)SPD.undo.shift();$('#spdUndo').disabled=false}
 function spdChanged(){SPD.ver++;knotMemo=null;if(S.playing)syncSong(true);drawHitStrip();scheduleFit();spdDraw();spdUI();
   if(routineOn()){try{updateSeqStats();RTL.tl&&RTL.tl.redraw()}catch(e){}try{autosave()}catch(e){}}}
@@ -6940,8 +7058,10 @@ function spdNudge(kind){const n=spdCur(),c=n&&n.curve,P=c&&c.pts,i=SPD.sel,p=P&&
   const lo=i>0?P[i-1].t+0.05:spdS(),hi=i<P.length-1?P[i+1].t-0.05:spdE();
   if(kind==='t-'||kind==='t+')p.t=+clamp(p.t+(kind==='t+'?1:-1)/30,lo,Math.max(lo,hi)).toFixed(4);
   else if(kind==='y-'||kind==='y+'){const r=Math.pow(2,p.y)*(kind==='y+'?1.05:1/1.05);p.y=clamp(Math.abs(r-1)<0.012?0:Math.log2(r),SPD.min,SPD.max)}
-  else if(kind==='beat'){const T=spdSnapTimes().filter(x=>x.t>=lo&&x.t<=hi);if(!T.length){$('#spdNote').textContent='No beat or hit between this point\'s neighbours.';return}
-    const b=T.reduce((a,x)=>Math.abs(x.t-p.t)<Math.abs(a.t-p.t)?x:a);p.t=+b.t.toFixed(4)}
+  else if(kind==='beat'){const T=spdSnapTimes().filter(x=>x.t>=lo&&x.t<=hi);if(!T.length){recMsg('No beat or hit between this point\'s neighbours.');return}
+    const b=T.reduce((a,x)=>Math.abs(x.t-p.t)<Math.abs(a.t-p.t)?x:a);p.t=+b.t.toFixed(4);
+    /* moving the point bends the curve, and with it where the beats land: settle onto the beat where it is now */
+    if(b.kind==='beat')for(let k=0;k<12;k++){spdAutoAll(c);knotMemo=null;const N=spdSnapTimes().filter(x=>x.kind==='beat'&&x.t>=lo&&x.t<=hi);if(!N.length)break;const q=N.reduce((a,x)=>Math.abs(x.t-p.t)<Math.abs(a.t-p.t)?x:a);if(Math.abs(q.t-p.t)<0.0004)break;p.t=+q.t.toFixed(4)}}
   spdFollow(p.t);spdAutoAll(c);spdChanged()}
 $$('[data-sp]').forEach(b=>b.addEventListener('click',()=>spdNudge(b.dataset.sp)));
 /* touch and mouse on the graph */
@@ -7271,7 +7391,7 @@ function panelIn(p,dir,from){
     else{p.style.transform='translateX(0)';if(nb)nb.style.transform=`translateX(${dir*(W+GAP)}px)`}
     setTimeout(()=>{
       clear(p); if(nb)clear(nb);
-      if(go){showTab(tabs[i+dir],false,{noAnim:true});if(navigator.vibrate)try{navigator.vibrate(8)}catch(_){}}
+      if(go){showTab(tabs[i+dir],false,{noAnim:true});shellWhat(shellPanel(),$('#'+shellPanel()).dataset.now,{isTrusted:true});if(navigator.vibrate)try{navigator.vibrate(8)}catch(_){}}
       else if(nb)nb.hidden=true;
       if(sw===S0)sw=null; col.classList.remove('swiping');
     },390);
@@ -7813,6 +7933,103 @@ function patFilterUI(){
   if(S.patFilter!=='all'&&!have.includes(S.patFilter)){S.patFilter='all'}
 }
 /* test hook: only with #debug in the address */
+/* ---------- the screen: watch, or edit one thing at a time ----------
+   Phones: with no tab open you're watching: the video takes all the room there is. Open a tab (Clip, Song, Routine) and
+   you're editing: the video shrinks, and the tab's tools are a row of chips right under the play bar, one tool on screen
+   at a time. Tap the tab again, or Done, to go back to watching. Practice is a tab too: your camera beside the dancer.
+   Song holds what used to be Song and Tempo, Routine what used to be Moves and Routine (the panels are the same ones).
+   Wide screens keep the settings open beside the video. ? shows the explanations (off by default, remembered). */
+var SHELL={edit:false,pick:{},help:false,focus:false,h:0};
+const SHELL_GROUPS={
+  't-clip':[['p-clip','videos','Videos'],['p-clip','trim','Trim, cut'],['p-clip','speed','Speed'],['p-clip','graph','Graph'],['p-clip','body','Body'],['p-clip','hips','Hips'],['p-clip','hits','Hits'],['p-clip','clock','Clock'],['p-clip','compare','Compare']],
+  't-song':[['p-song','song','Song'],['p-song','start','Start'],['p-song','beat','Beat'],['p-tempo','match','Match'],['p-tempo','cues','Cues'],['p-tempo','delay','Delay'],['p-song','songspeed','Speed']],
+  't-routine':[['p-moves','moves','Cut moves'],['p-routine','arrange','Arrange'],['p-routine','fit','Beat fit'],['p-routine','music','Music'],['p-routine','mspeed','Speed'],['p-routine','checks','Checks']]};
+const SHELL_ICON={videos:'<rect x="3" y="5" width="13" height="14" rx="2.5"/><path d="M16 10l5-3v10l-5-3"/>',trim:'<path d="M7 4H4v16h3M17 4h3v16h-3"/><path d="M12 7v10"/>',speed:'<path d="M4 17a8.5 8.5 0 1 1 16 0"/><path d="M12 15l4-5"/>',graph:'<path d="M3 17c4 0 4-10 9-10s4 7 9 7"/><circle cx="12" cy="7" r="1.8" fill="currentColor"/>',body:'<circle cx="12" cy="4.5" r="2.2"/><path d="M12 8v6M6 10l6-2 6 2M12 14l-3 7M12 14l3 7"/>',hips:'<path d="M3 13c2.5-7 5.5 5 9 0s6-7 9 0"/><path d="M3 19h18" stroke-dasharray="2 3"/>',hits:'<path d="M12 3v5M12 16v5M3 12h5M16 12h5"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/>',clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/>',compare:'<rect x="3" y="4" width="7.5" height="16" rx="2"/><rect x="13.5" y="4" width="7.5" height="16" rx="2"/>',song:'<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',start:'<path d="M5 4v16"/><path d="M9 6l10 6-10 6z"/>',beat:'<path d="M3 12h4l2-6 4 12 2-6h6"/>',match:'<path d="M4 8h13l-3-3M20 16H7l3 3"/>',cues:'<circle cx="12" cy="8" r="4.5"/><path d="M5 19h14"/>',delay:'<path d="M5 10v4M9 7v10M13 10v4"/><path d="M17 8l4 4-4 4"/>',songspeed:'<path d="M4 17a8.5 8.5 0 1 1 16 0"/><path d="M12 15l4-5"/>',moves:'<circle cx="6.5" cy="6.5" r="2.5"/><circle cx="6.5" cy="17.5" r="2.5"/><path d="M8.5 8l12 9M8.5 16l12-9"/>',arrange:'<rect x="3" y="5" width="8" height="5" rx="1.5"/><rect x="13" y="5" width="8" height="5" rx="1.5"/><rect x="7" y="14" width="10" height="5" rx="1.5"/>',fit:'<path d="M4 18V9M9 18V5M14 18v-7M19 18V7"/>',music:'<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',checks:'<path d="M4 12l5 5L20 6"/>',mspeed:'<path d="M4 17a8.5 8.5 0 1 1 16 0"/><path d="M12 15l4-5"/>'};
+const SHELL_OF={'p-clip':'t-clip','p-song':'t-song','p-tempo':'t-song','p-moves':'t-routine','p-routine':'t-routine'};
+const shellPhone=()=>innerWidth<=860;
+const shellPanel=()=>{const t=tabs.find(x=>x.getAttribute('aria-selected')==='true')||tabs[0];return t.getAttribute('aria-controls')};
+const shellSec=(p,k)=>document.querySelector(`#${p}>[data-tool="${k}"]`);
+/* a tool with nothing to show yet (no beat found, no routine) has no chip */
+function shellHas(p,k){
+  if(k==='beat')return !$('#songCard').hidden;if(k==='fit')return !$('#fitCard').hidden;
+  if(k==='hips'){const n=srcById(S.cur);return !!(S.hasV&&n&&bodyOf(n))}
+  if(k==='body'||k==='compare')return !!window.RS_HOSTED;
+  return true}
+function shellTool(p,k){SHELL.pick[p]=k;try{localStorage.setItem('rs-tool',JSON.stringify(SHELL.pick))}catch(e){}shellSync()}
+/* show the picked tool of every panel, and the open panel's chips */
+function shellSync(){
+  for(const p in SHELL_OF){const L=SHELL_GROUPS[SHELL_OF[p]].filter(x=>x[0]===p&&shellHas(p,x[1]));let k=SHELL.pick[p];if(!L.some(x=>x[1]===k))k=(p==='p-clip'&&S.hasV&&L.some(x=>x[1]==='trim')?'trim':L[0]&&L[0][1]);
+    for(const s of document.querySelectorAll(`#${p}>[data-tool]`)){const off=s.dataset.tool!==k;if(s.classList.contains('toff')!==off)s.classList.toggle('toff',off)}
+    $('#'+p).dataset.now=k||''}
+  const p=shellPanel(),g=SHELL_OF[p],now=$('#'+p).dataset.now,L=SHELL_GROUPS[g].filter(x=>shellHas(x[0],x[1])),box=$('#toolChips'),key=g+L.map(x=>x[1]).join();
+  if(SHELL.key!==key){SHELL.key=key;box.textContent='';for(const [q,k,t] of L){const b=el('button','toolchip');b.type='button';b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+SHELL_ICON[k]+'</svg>';b.append(el('span',null,t));b.dataset.p=q;b.dataset.k=k;box.append(b)}}
+  for(const b of box.children){const on=b.dataset.p===p&&b.dataset.k===now;if((b.getAttribute('aria-pressed')==='true')!==on||!b.hasAttribute('aria-pressed')){b.setAttribute('aria-pressed',String(on));if(on)SHELL.reveal=b}}
+  if(SHELL.reveal&&box.clientWidth){const b=SHELL.reveal;SHELL.reveal=null;box.scrollTo({left:Math.max(0,b.offsetLeft-box.clientWidth/2+b.offsetWidth/2),behavior:'smooth'})}
+  /* the bottom bar: the group's tab is lit, and only while its tools are open */
+  const all=!!window.RS_ALLTOOLS,open=SHELL.edit||all||!shellPhone();document.body.classList.toggle('alltools',all);
+  for(const id of Object.keys(SHELL_GROUPS))$('#'+id).classList.toggle('lit',open&&id===g&&!SHELL.focus);
+  document.body.classList.toggle('watching',!open);document.body.classList.toggle('editing',open&&!all);document.body.classList.toggle('focusing',SHELL.focus);
+  document.body.classList.toggle('noclip',!S.hasV);document.body.classList.toggle('practising',!!PR.on);
+  $('#toolRow').hidden=!open;
+  shellFit();
+}
+function shellOpen(on){SHELL.edit=!!on;SHELL.focus=false;shellSync();if(shellPhone())window.scrollTo(0,0);try{TL.redrawAll()}catch(e){}}
+/* the video's height: everything left over while watching (and never taller than the clip needs), a compact view while editing */
+function shellFit(){
+  const st=$('#stage'),pin=$('.pin');
+  if(!shellPhone()||pin.classList.contains('fs')){if(st.style.height){st.style.height='';SHELL.h=0}return}
+  const vh=innerHeight,top=document.querySelector('header').getBoundingClientRect().height,bot=$('.tabs').getBoundingClientRect().height,chrome=pin.offsetHeight-st.offsetHeight,W=st.clientWidth||innerWidth-32;
+  let H;/* room under the header, bar and tabs */const free=vh-top-bot-chrome;
+  if(window.RS_ALLTOOLS)H=PR.on?Math.min(innerWidth*1.12,vh*0.5):Math.min(innerWidth*0.56,vh*0.36);   /* tests only */
+  else if(SHELL.edit&&!SHELL.focus)H=clamp(vh*0.255,170,free-200);
+  else{
+    /* what's open under the video (Learn, Snip, crop, practice options, the next step) gets some room too; the card strip only
+       when its lane isn't already on the player */
+    let under=0;const pb=pin.getBoundingClientRect().bottom;for(const e of [...pin.parentElement.children,$('#startCard')])if(e!==pin&&e.id!=='recCanvas'&&e.offsetParent&&!(e.id==='cardBar'&&laneOn())){const r=e.getBoundingClientRect();if(r.height>4)under=Math.max(under,r.bottom-pb)}
+    H=free-Math.min(under,vh*(S.hasV?0.21:0.42))-10;
+    if(!PR.on&&S.hasV&&v.videoWidth)H=Math.min(H,W*v.videoHeight/v.videoWidth);
+    if(!S.hasV)H=Math.min(H,260);
+    H=Math.max(H,200)}
+  H=Math.round(H);if(Math.abs(H-SHELL.h)<2&&st.style.height)return;SHELL.h=H;st.style.height=H+'px';
+  bodyKey='';try{CUE.stillKey=''}catch(e){}   /* (redraw what's on the video at the new size) */
+}
+/* tapping a tab: open it; tapping the open one closes it. Clip plays the clip and Routine the routine, so what you edit
+   is what you see (only on a real tap, never behind your back) */
+function shellTab(t,e){
+  const g=t.id,p=shellPanel(),same=SHELL_OF[p]===g;
+  if(PR.on)pracOff();
+  if(shellPhone()&&SHELL.edit&&same&&e&&e.isTrusted){shellOpen(false);return true}
+  shellOpen(true);return false}
+(function(){
+  try{SHELL.pick=JSON.parse(localStorage.getItem('rs-tool')||'{}')||{}}catch(e){}try{SHELL.help=localStorage.getItem('rs-help')==='1'}catch(e){}
+  const help=()=>{document.body.classList.toggle('help',SHELL.help);$('#helpBtn').setAttribute('aria-pressed',String(SHELL.help))};help();
+  $('#helpBtn').addEventListener('click',()=>{SHELL.help=!SHELL.help;try{localStorage.setItem('rs-help',SHELL.help?'1':'0')}catch(e){}help()});
+  $('#toolDone').addEventListener('click',()=>shellOpen(false));
+  $('#toolChips').addEventListener('click',e=>{const b=e.target.closest('.toolchip');if(!b)return;const p=b.dataset.p,k=b.dataset.k;
+    if(shellPanel()!==p)showTab(tabs.find(t=>t.getAttribute('aria-controls')===p));
+    shellTool(p,k);shellWhat(p,k,e);if(shellPhone())window.scrollTo(0,0);try{TL.redrawAll()}catch(e2){}bodyKey=''});
+  /* (before showTab's own listener, which then keeps or restores the panel) */
+  for(const t of tabs)t.addEventListener('click',e=>{if(window.RS_ALLTOOLS)return;
+    const p=shellPanel(),same=SHELL_OF[p]===t.id;if(shellTab(t,e)||(same&&e.isTrusted)){e.stopImmediatePropagation();if(SHELL.edit)shellWhat(p,$('#'+p).dataset.now,e);return}
+    if(t.id==='t-routine'&&e.isTrusted&&!S.seq.length&&!S.moves.length){e.stopImmediatePropagation();showTab(tabs.find(x=>x.id==='t-moves'));shellWhat('p-moves','moves',e);return}
+    setTimeout(()=>{shellSync();shellWhat(shellPanel(),$('#'+shellPanel()).dataset.now,e)},0)},true);
+  /* Practice: the camera takes over the player, so close the tools */
+  $('#t-body').addEventListener('click',()=>{SHELL.edit=false;setTimeout(shellSync,0)},true);
+  /* these need the big picture: tapping or boxing a dancer, and tracking */
+  $('#bodyTrack').addEventListener('click',()=>{if(SHELL.edit)setTimeout(()=>{if(S.bodyBusy)shellOpen(false)},60)});
+  setInterval(()=>{try{const f=SHELL.edit&&!!(CROP.on||S.bodyPicking);if(f!==SHELL.focus)SHELL.focus=f;shellSync()}catch(e){}},300);
+  window.addEventListener('resize',()=>{SHELL.h=0;shellSync()});
+  try{const ro=new ResizeObserver(()=>{try{shellFit()}catch(e){}});ro.observe($('.transport'));ro.observe($('.playopts'));ro.observe($('#viewRow'));for(const b of document.querySelectorAll('.learnbar'))ro.observe(b)}catch(e){}
+  /* the tools row stays under the pinned player */
+  const pin=$('.pin'),st=document.head.appendChild(document.createElement('style'));let y='';
+  const place=()=>{const cs=getComputedStyle(pin),n=cs.position==='sticky'?Math.round((parseFloat(cs.top)||0)+pin.offsetHeight)+'px':'0px';if(n!==y){y=n;st.textContent=':root{--pinb:'+n+'}'}};
+  try{new ResizeObserver(place).observe(pin)}catch(e){}window.addEventListener('resize',place);place();
+  shellSync();
+  window.__rsShell={get s(){return SHELL},open:shellOpen,tool:(p,k)=>{if(shellPanel()!==p)showTab(tabs.find(t=>t.getAttribute('aria-controls')===p));shellTool(p,k)},fit:shellFit};
+})();
+/* what plays follows what you're editing: Clip and Cut moves play the clip, the routine's own tools play the routine */
+function shellWhat(p,k,e){if(!e||!e.isTrusted||S.rec)return;const seq=p==='p-routine'&&S.seq.length>0;
+  if(p==='p-clip'||p==='p-moves'){if(S.useSeq)setMode(false)}else if(seq&&!S.useSeq)setMode(true)}
 /* tests only (#debug in the address): "More options" start open so older tests can reach every control; #debug-closed keeps the real default */
 if(/debug/.test(location.hash)&&!/closed/.test(location.hash))document.querySelectorAll('details.more').forEach(d=>{d.open=true});
 /* ---------- timeline editor: one visual surface for cutting a clip (Clip tab) and arranging the routine ----------
@@ -7944,7 +8161,7 @@ function piecesOf(n){if(!n)return [];const d=n.dur||0;
   if(!n.pieces||!n.pieces.length)n.pieces=[{s:0,e:d,on:true}];
   else if(d&&Math.abs(n.pieces[n.pieces.length-1].e-d)>0.05)n.pieces[n.pieces.length-1].e=d;
   return n.pieces}
-function cutPush(n){CUT.undo.push({id:n.id,p:JSON.stringify(n.pieces||null)});if(CUT.undo.length>40)CUT.undo.shift();$('#cutUndo').disabled=false}
+function cutPush(n){CUT.undo.push({id:n.id,p:JSON.stringify(n.pieces||null),ci:S.cIn,co:S.cOut});if(CUT.undo.length>40)CUT.undo.shift();$('#cutUndo').disabled=false}
 function pieceAt(n,t){const P=piecesOf(n);for(let i=0;i<P.length;i++)if(t>=P[i].s-1e-6&&t<P[i].e)return i;return P.length-1}
 function cutChanged(){
   const n=srcById(S.cur);
@@ -7959,7 +8176,7 @@ function cutUI(){
   const ok=!!(n&&S.hasV&&!routineOn()&&n.dur);card.classList.toggle('off',!ok);
   ['cutSplit','cutZoomIn','cutZoomOut'].forEach(id=>$('#'+id).disabled=!ok);
   const P=ok?piecesOf(n):[], sel=CUT.sel!=null&&P[CUT.sel]?P[CUT.sel]:null;
-  const tg=$('#cutToggle');tg.disabled=!sel||(sel.on&&P.filter(p=>p.on).length<=1);tg.textContent=sel&&!sel.on?'Bring this part back':'Cut this part';
+  const tg=$('#cutToggle');tg.disabled=!sel||(sel.on&&P.filter(p=>p.on).length<=1);tg.textContent=sel&&!sel.on?'Bring back':'Cut part';
   tg.classList.toggle('danger',!!sel&&sel.on);
   $('#cutClear').disabled=!P.some(p=>!p.on)&&P.length<=1;
   const rv=$('#cutRev');if(rv){const L=sel?sel.e-sel.s:0;rv.disabled=REV.busy||!sel||!sel.on||L<0.2||L>12;rv.title=!sel?'Split at the start and end of a move, tap that part, then reverse it':L>12?'Pick a part of 12 s or less':'Play this part, then the same part backwards right after it'}
@@ -7971,11 +8188,13 @@ function initCut(){
   CUT.tl=new TL(cv,{
     len:()=>{const n=srcById(S.cur);return n&&n.dur||v.duration||1},
     hit:(tl,x,y)=>{const n=srcById(S.cur);if(!n)return null;const P=piecesOf(n);
+      /* the yellow ends: where the clip starts and stops */
+      const xa=tl.X(S.cIn),xb=tl.X(clipEnd()),da=Math.abs(x-xa-7),db=Math.abs(x-xb+7);if(Math.min(da,db)<18)return {kind:'handle',i:da<=db?'in':'out'};
       for(let i=1;i<P.length;i++){if(Math.abs(tl.X(P[i].s)-x)<16)return {kind:'handle',i}}
       return {kind:'piece',i:pieceAt(n,tl.T(x))}},
     tap:(t,h)=>{const n=srcById(S.cur);if(!n||!S.hasV)return;if(S.playing)pause();CUT.sel=h&&h.kind==='piece'?h.i:null;v.currentTime=clamp(t,0,(n.dur||t)-0.03);cutUI()},
     handleStart:h=>{const n=srcById(S.cur);cutPush(n);if(S.playing)pause()},
-    handleMove:(h,t)=>{const n=srcById(S.cur),P=piecesOf(n),a=P[h.i-1],b=P[h.i];t=clamp(t,a.s+0.1,b.e-0.1);a.e=b.s=+t.toFixed(3);v.currentTime=t;cutUI()},
+    handleMove:(h,t)=>{if(h.i==='in'){setIn(clamp(t,0,clipEnd()-0.2));cutUI();return}if(h.i==='out'){const d=srcById(S.cur).dur||v.duration;t=clamp(t,S.cIn+0.2,d);S.cOut=t>d-0.04?null:+t.toFixed(3);updateTrim();v.currentTime=Math.min(t,d-0.03);cutUI();return}const n=srcById(S.cur),P=piecesOf(n),a=P[h.i-1],b=P[h.i];t=clamp(t,a.s+0.1,b.e-0.1);a.e=b.s=+t.toFixed(3);v.currentTime=t;cutUI()},
     handleEnd:()=>cutChanged(),
     draw:(x,tl,W,H)=>{
       const n=srcById(S.cur);x.fillStyle='#12151B';x.fillRect(0,0,W,H);if(!n||!n.dur)return;
@@ -7992,6 +8211,9 @@ function initCut(){
         if(i===CUT.sel){x.strokeStyle=TLC.sel;x.lineWidth=3;tlRound(x,X0+1.5,top+1.5,X1-X0-3,th-3,6);x.stroke()}});
       /* edges you can drag */
       for(let i=1;i<P.length;i++){const X=tl.X(P[i].s);if(X<-10||X>W+10)continue;x.fillStyle='#F3F1EC';x.fillRect(X-1.5,top-2,3,th+4);tlRound(x,X-6,top+th/2-14,12,28,6);x.fill();x.fillStyle='#12151B';x.fillRect(X-2,top+th/2-7,1.5,14);x.fillRect(X+0.5,top+th/2-7,1.5,14)}
+      /* the start and end of the clip: yellow brackets, always inside the strip's own ends */
+      {const Y='#FFD740';x.fillStyle=Y;x.fillRect(a,top-3,b-a,3);x.fillRect(a,bot,b-a,3);
+       for(const [X,s] of [[a,1],[b,-1]]){const L=s>0?X:X-14;if(L>W||L<-14)continue;x.fillStyle=Y;tlRound(x,L,top-3,14,th+6,5);x.fill();x.strokeStyle='#12151B';x.lineWidth=2.2;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(L+7+s*2.5,top+th/2-7);x.lineTo(L+7-s*2.5,top+th/2);x.lineTo(L+7+s*2.5,top+th/2+7);x.stroke()}}
       /* song beats (top) and the dancer's hits (bottom), where they land with these cuts */
       const G=liveGrid(), L=segs();
       if(G){x.fillStyle=TLC.song;let T=0;for(const g of L){const len=segLen(g);for(const bt of G.beats){const o=(bt-S.offset)/S.ar-T;if(o<0||o>len)continue;const X=tl.X(toSrc(g,o));if(X>=0&&X<=W)x.fillRect(X,top-6,1.5,5)}T+=len}}
@@ -8003,7 +8225,7 @@ function initCut(){
     if(t-p.s<0.1||p.e-t<0.1){recMsg('Move a little away from the last cut first.');return}
     cutPush(n);P.splice(i+1,0,p.rev?{s:+t.toFixed(3),e:p.e,on:p.on,rev:true}:{s:+t.toFixed(3),e:p.e,on:p.on});p.e=+t.toFixed(3);CUT.sel=i+1;cutChanged()});
   $('#cutToggle').addEventListener('click',()=>{const n=srcById(S.cur),P=piecesOf(n),p=P[CUT.sel];if(!p)return;if(p.on&&P.filter(q=>q.on).length<=1)return;cutPush(n);p.on=!p.on;cutChanged()});
-  $('#cutUndo').addEventListener('click',()=>{const u=CUT.undo.pop();if(!u)return;const n=srcById(u.id);if(n)n.pieces=JSON.parse(u.p);CUT.sel=null;$('#cutUndo').disabled=!CUT.undo.length;cutChanged()});
+  $('#cutUndo').addEventListener('click',()=>{const u=CUT.undo.pop();if(!u)return;const n=srcById(u.id);if(n)n.pieces=JSON.parse(u.p);if(n&&n.id===S.cur&&u.ci!=null){S.cOut=u.co;S.cIn=u.ci;updateTrim();syncSong(true)}CUT.sel=null;$('#cutUndo').disabled=!CUT.undo.length;cutChanged()});
   $('#cutClear').addEventListener('click',()=>{const n=srcById(S.cur);if(!n)return;cutPush(n);n.pieces=null;CUT.sel=null;cutChanged()});
   $('#cutRev').addEventListener('click',reversePart);
   $('#cutZoomIn').addEventListener('click',()=>CUT.tl.zoom(1.6));$('#cutZoomOut').addEventListener('click',()=>CUT.tl.zoom(1/1.6));
@@ -8388,7 +8610,7 @@ function drawCues(){
   const c=cueCv.getContext('2d');c.clearRect(0,0,w,h);CUE.drawn=true;
   const el=curVid(), rect=S.hasV&&el.videoWidth?RB.containRect(w,h,el.videoWidth,el.videoHeight):{x:0,y:0,w,h};
   const col=cueCols(), side0=rect.x, R=clamp(Math.max(Math.min(rect.w,rect.h)*0.05,Math.min(side0*0.22,h*0.06)),11*dpr,28*dpr), pad=R*1.7;   /* big enough to read from across the room */
-  const dock=$('#dock'), dockH=dock&&!dock.hidden?dock.getBoundingClientRect().height*dpr+10*dpr:0;
+  const dockH=dockOver(10)*dpr;
   const floor=Math.min(rect.y+rect.h,h-dockH)-R*2.2, hop=clamp(Math.min(rect.h,h)*0.42,60*dpr,260*dpr);
   const side=rect.x, inBars=side>=R*4.2;
   const xL=inBars?side/2:rect.x+pad, xR=inBars?w-side/2:rect.x+rect.w-pad;

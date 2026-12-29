@@ -917,7 +917,7 @@ function editor(x,m,i,li){
   const pt=el('button','btn sm','▶ This'); pt.addEventListener('click',()=>playRange(segStart(i,L()),segStart(i+1,L())));
   const rs=el('button','btn sm','Reset'); rs.addEventListener('click',()=>{x.s=m.s;x.e=m.e;renderMoves();updateTrim()});
   const du=el('button','btn sm','Duplicate'); du.addEventListener('click',()=>dupSeq(i));
-  const fb=el('button','btn sm','Fit to beat'); fb.disabled=!beatLen(); fb.title=beatLen()?'Trim the end so this move lasts a whole number of beats':'Set the song BPM in the Tempo tab first';
+  const fb=el('button','btn sm','Fit to beat'); fb.disabled=!beatLen(); fb.title=beatLen()?'Trim the end so this move lasts a whole number of beats':'Set the song BPM under Song → Match tempo first';
   fb.addEventListener('click',()=>{if(fitEntry(x)){renderMoves();updateTrim();showFrame(m.src,x.e-0.03)}});
   acts.append(pj,pt,fb,rs,du);
   box.append(mk('Start','s'),mk('End','e'));
@@ -1017,6 +1017,7 @@ function showTab(t,focus,opt){
   /* the speed graph lives in Clip; in Routine it's lent to the picked move's panel */
   try{if(t.id==='t-routine')rtlInspector();else spdHost(null)}catch(e){}
   try{localStorage.setItem('rs-tab',t.id)}catch(e){}
+  try{shellSync()}catch(e){}   /* (not there yet while the app starts) */
 }
 tabs.forEach((t,i)=>{
   t.addEventListener('click',()=>showTab(t));
@@ -1845,7 +1846,7 @@ function renderSongCard(){
     b.addEventListener('click',()=>{if(i===0)return;so.forceBpm=c.bpm;so.beatShift=0;so.confirmed=false;S.beatSrc='detected';$('#songDet').textContent='Re-finding the beat…';analyzeSongObj(so,true)});box.append(b)});
   const w=$('#songWarn'); w.textContent='';
   const warn=t=>w.append(el('li',null,t));
-  if(an.conf<0.35)warn('The tempo is unclear here (weak or irregular kick). Check it with the click, or tap it in the Tempo tab.');
+  if(an.conf<0.35)warn('The tempo is unclear here (weak or irregular kick). Check it with the click, or tap it under Match tempo.');
   if(!so.confirmed&&an.conf>=0.5&&(an.phaseConf??1)<0.2)warn("Not sure whether the beat is here or half a beat later (the kick doesn't settle it). Tap to check, or listen with the click.");
   if(!so.confirmed&&an.candidates&&an.candidates.some(c=>c.score>=0.85&&(Math.abs(c.bpm/an.bpm-4/3)<0.03||Math.abs(c.bpm/an.bpm-3/4)<0.03)))warn('A 3-3-2 rhythm (like the dembow) can make a tempo 4/3 off look strong. If the clicks drift against the kick, try the other number, or Tap to check.');
   if(an.downConf<0.15&&so.oneAt==null)warn('Not sure which beat is the 1 of the bar. Press "This is the 1" on a 1 while it plays.');
@@ -1945,7 +1946,7 @@ const hMsg=(t,ok)=>{const m=$('#hitCheckMsg');m.textContent=t||'';m.classList.to
 function clearBeat(so,quiet){
   if(!so)return; so.cleared=true; so.confirmed=false; so.oneAt=null;
   if(so===S.mainSong&&S.beatSrc!=='tapped')clearSong();
-  if(!quiet)bMsg('Beat tracking cleared: no beat grid, lights, click or fit for this song. Tap a tempo in the Tempo tab, or find the beat again.');
+  if(!quiet)bMsg('Beat tracking cleared: no beat grid, lights, click or fit for this song. Tap a tempo under Match tempo, or find the beat again.');
   renderSongCard(); updateMatch(); scheduleFit();
 }
 $('#beatClear').addEventListener('click',()=>clearBeat(S.mainSong));
@@ -2013,7 +2014,7 @@ $('#hitCheck').addEventListener('click',()=>{
   hitTaps.reset();
   const H=hitsOf(n).map(b=>b.t), near=T.filter(t=>H.some(h=>Math.abs(h-t)<0.12)).length, fr=near/T.length;
   if(fr>=0.7){n.motion.confirmed=true;hMsg('✓ '+near+' of '+T.length+' taps landed on a detected hit.',true)}
-  else{n.motion.confirmed=false;hMsg('Only '+near+' of '+T.length+' taps landed near a detected hit, so the hits for this clip may be off. You can clear them, or tap the dance tempo in the Tempo tab instead.')}
+  else{n.motion.confirmed=false;hMsg('Only '+near+' of '+T.length+' taps landed near a detected hit, so the hits for this clip may be off. You can clear them, or tap the dance tempo under Song → Match tempo instead.')}
   renderDance(); scheduleFit();
 });
 
@@ -2062,7 +2063,7 @@ function drawBody(){
   /* Show Upper / Legs (with the cut-out): only that half of the skeleton too */
   const part=S.cutOn&&RB.hasCutout(B)?S.cutPart:'all';
   if(cmpB&&S.cmpShow==='prev')RB.draw(c,cmpB,ft,RB.containRect(w,h,el.videoWidth||cmpB.w,el.videoHeight||cmpB.h),{dance:'#FFB347',hips:'#FFB347',hipPath:false,meter:false,tiltGuide:false,feet:false,part});
-  const meterOn=$('#hipShow').checked&&!(S.beatView==='ball'&&S.hasA)&&!(PR.on&&PR.mode!=='split'),resB=(($('#dock')&&!$('#dock').hidden)?$('#dock').getBoundingClientRect().height+20:0)*dpr,bRect=RB.containRect(w,h,el.videoWidth||B.w,el.videoHeight||B.h);
+  const meterOn=$('#hipShow').checked&&!(S.beatView==='ball'&&S.hasA)&&!(PR.on&&PR.mode!=='split'),resB=dockOver(20)*dpr,bRect=RB.containRect(w,h,el.videoWidth||B.w,el.videoHeight||B.h);
   if($('#bodyShow').checked&&S.cmpShow!=='prev')LOOK.drawBody(c,B,ft,bRect,{part,hipPath:$('#hipShow').checked,meter:meterOn&&!mir,tiltGuide:$('#hipShow').checked&&!(PR.on&&PR.mode!=='split'),reserveBottom:resB},dpr);
   /* Both: the previous skeleton thinner and on top, so the two can be seen where they differ */
   if(cmpB&&S.cmpShow==='both')RB.draw(c,cmpB,ft,RB.containRect(w,h,el.videoWidth||cmpB.w,el.videoHeight||cmpB.h),{dance:'#FFB347',hips:'#FFB347',hipPath:false,meter:false,tiltGuide:false,feet:false,lwScale:0.5,ends:false,part});
@@ -2163,7 +2164,7 @@ function drawGroup(c,B,t,w,h,dpr,el){
   const D=Pos.map(([x,z],k)=>{const X=x*d,Z=Math.max(0,z)*d;return {k,x,z,X,Z,kk:Fd/(Fd+Z),m:mirOf(k)}});
   const G=(q,px,py)=>[(q.X+(q.m?R.cx-px:px-R.cx))*q.kk,fy-(fy-py)*q.kk-(1-q.kk)*L];
   let gx0=1e9,gx1=-1e9,gy0=1e9,gy1=-1e9;for(const q of D)for(const px of [bx0,bx1])for(const py of [by0,by1]){const g=G(q,px,py);gx0=Math.min(gx0,g[0]);gx1=Math.max(gx1,g[0]);gy0=Math.min(gy0,g[1]);gy1=Math.max(gy1,g[1])}
-  const dock=$('#dock'),resB=(dock&&!dock.hidden?dock.getBoundingClientRect().height+16:0)*dpr,pad=14*dpr,top=26*dpr,side=52*dpr;   /* clear of the full-screen button */
+  const resB=dockOver(16)*dpr,pad=14*dpr,top=26*dpr,side=52*dpr;   /* clear of the full-screen button */
   const s=Math.min((w-2*side)/(gx1-gx0),(h-top-resB-pad)/(gy1-gy0));
   const ox=(w-(gx1-gx0)*s)/2-gx0*s,oy=top-gy0*s+Math.max(0,(h-top-resB-pad-(gy1-gy0)*s)/2);
   /* floor: the front line, and the back when there are rows */
@@ -2501,9 +2502,12 @@ $('#tapPad').addEventListener('pointerdown',e=>{
   const k=Math.abs(err)<=0.035?'perfect':Math.abs(err)<=0.07?'good':'off';
   $('#tapPad').className='tappad '+k; $('#tapBig').textContent=k==='perfect'?'Perfect':k==='good'?'Good':err<0?'Early':'Late';
 });
-$('#tapUse').addEventListener('click',()=>{const ms=+$('#tapUse').dataset.ms;if(isFinite(ms)){setDelay(ms,true);$('#tapUseRow').hidden=true;$('#tapScore').textContent+=` Sound delay set to ${ms} ms (change it under Tempo → More options).`}});
+$('#tapUse').addEventListener('click',()=>{const ms=+$('#tapUse').dataset.ms;if(isFinite(ms)){setDelay(ms,true);$('#tapUseRow').hidden=true;$('#tapScore').textContent+=` Sound delay set to ${ms} ms (change it under Song → Sound delay).`}});
 
 /* ---------- quick controls on the video ---------- */
+/* how much of the video's bottom the switches and the play bar cover (px): nothing normally, as they sit under it; in full
+   screen everything from the top of the switches down */
+function dockOver(gap){const pin=document.querySelector('.pin.fs');if(!pin)return 0;const r=$('#viewRow').getBoundingClientRect(),s=$('#stage').getBoundingClientRect(),l=$('#cardLane'),lt=l.hidden||!l.classList.contains('ovfs')?1e9:l.getBoundingClientRect().top;return r.height?Math.max(0,s.bottom-Math.min(r.top,lt))+(gap||0):0}
 S.cutOn=false; S.cutBg='dark'; try{S.everPlayed=localStorage.getItem('rs-played')==='1'}catch(e){}
 try{S.cutBg=localStorage.getItem('rs-cutbg')||'dark'}catch(e){}
 S.cutPart='all';try{const cp=localStorage.getItem('rs-cutpart');if(cp==='upper'||cp==='legs')S.cutPart=cp}catch(e){}
@@ -2541,7 +2545,7 @@ $$('#dkBg button').forEach(b=>b.addEventListener('click',()=>{try{localStorage.s
 /* get started: three steps for a new project */
 function startUpdate(){
   const v=!!S.hasV, so=!!S.mainSong, played=!!S.everPlayed, card=$('#startCard');
-  card.hidden=(v&&so&&played)||!!S.seq.length;
+  card.hidden=(v&&so)||!!S.seq.length;card.classList.toggle('one',v);
   $('#st1').className=v?'done':'next'; $('#st2').className=so?'done':(v?'next':''); $('#st3').className=played?'done':(v&&so?'next':'');
   $('#st1 .go').hidden=v; $('#st2 .go').hidden=so; $('#stPlay').hidden=!(v&&so)||played;
 }
@@ -3108,18 +3112,16 @@ function cardsOverlay(){try{cardsLane()}catch(e){}const show=S.hasV&&CARDS.dance
   if(CARDS.dancer)cardsOnDancer(x,w,h,dpr,o,L,i)}
 /* the card lane: a band under the video like a play bar; the next moves slide in from the right to the now line, spaced
    by time (never overlapping), with a bar under each for how long the move lasts; tap a card to go there */
-function laneOn(){return S.hasV&&CARDS.on&&CARDS.track&&!(PR.on&&PR.mode==='ghost')}
+function laneOn(){return S.hasV&&!(SHELL.edit&&innerWidth<=860)&&CARDS.on&&CARDS.track&&!(PR.on&&PR.mode==='ghost')}
 /* where the lane goes, so it's always next to the clip:
    - normal: in the page, straight under the video;
    - Worldline (the clip is small in the corner): on the player, beside the clip, its bottom level with the clip's;
-   - full screen: on the player just above the play bar (down to the bottom edge when the controls hide), the
-     dock lifted above it */
-function lanePlace(cv,on){const st=$('#stage'),dock=$('#dock'),tr=document.querySelector('.transport');if(!st)return;
+   - full screen: on the player just above the switches and the play bar (down to the bottom edge when the controls hide) */
+function lanePlace(cv,on){const st=$('#stage'),tr=document.querySelector('.transport');if(!st)return;
   const pin=st.closest('.pin'),fs=!!(pin&&pin.classList.contains('fs')),wl=PR.on&&PR.mode==='world';
   const mode=!on?'flow':wl?'world':fs?'fs':'flow';
   if(mode!==CARDS.laneMode){CARDS.laneMode=mode;if(mode==='flow'){if(cv.parentNode!==st.parentNode||cv.previousElementSibling!==st)st.after(cv)}else if(cv.parentNode!==st)st.appendChild(cv);
     cv.classList.toggle('ov',mode!=='flow');cv.classList.toggle('ovfs',mode==='fs');for(const k of ['left','top','width','height'])cv.style[k]=''}
-  if(dock){const want=mode==='fs'&&!pin.classList.contains('idle');if(!want&&dock.style.bottom)dock.style.bottom=''}
   if(mode==='flow')return;
   const s=st.getBoundingClientRect();if(!s.width)return;let L,T,W,H;
   if(mode==='world'){const b=v.getBoundingClientRect(),R=RB.containRect(b.width,b.height,v.videoWidth||9,v.videoHeight||16);
@@ -3127,8 +3129,7 @@ function lanePlace(cv,on){const st=$('#stage'),dock=$('#dock'),tr=document.query
     for(const e of st.querySelectorAll('.fsbtn')){if(e.hidden)continue;const r=e.getBoundingClientRect();if(r.width&&r.right-s.left>pr)btn=Math.max(btn,r.bottom-s.top)}
     L=Math.round(pr+8);W=Math.round(s.width-8-L);T=Math.round(Math.max(btn+6,pb-108));H=Math.round(Math.max(100,pb-T))}
   else{const idle=pin.classList.contains('idle'),tt=tr?tr.getBoundingClientRect().top-s.top:s.height;H=Math.round(Math.min(108,Math.max(92,s.height*0.14)));
-    L=10;W=Math.round(s.width-20);T=Math.round((idle?s.height-10:Math.min(s.height-10,tt+18))-H);
-    if(dock&&!idle)dock.style.bottom=Math.round(s.height-T+6)+'px'}
+    L=10;W=Math.round(s.width-20);T=Math.round((idle?s.height-10:Math.min(s.height-10,tt+18))-H);}
   const px=n=>n+'px';if(cv.style.left!==px(L))cv.style.left=px(L);if(cv.style.top!==px(T))cv.style.top=px(T);if(cv.style.width!==px(W))cv.style.width=px(W);if(cv.style.height!==px(H))cv.style.height=px(H)}
 function cardsLane(){const cv=$('#cardLane');if(!cv)return;const on=laneOn()&&CARDS.list.length>0;if(cv.hidden===on)cv.hidden=!on;lanePlace(cv,on);if(!on)return;
   const dpr=Math.min(2,window.devicePixelRatio||1),r=cv.getBoundingClientRect(),w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);if(!w||!h)return;
@@ -3179,7 +3180,7 @@ function initCards(){const btn=$('#dkCards');if(btn)btn.addEventListener('click'
   const row=$('#cardRow');if(row)['touchstart','wheel','pointerdown'].forEach(ev=>row.addEventListener(ev,()=>{CARDS.touch=performance.now()},{passive:true}));
   setInterval(()=>{try{cardsUI();cardsTick()}catch(e){}},250)}
 function prCards(c,B,hits,vt,rate,w,h,dpr,lead){
-  const dock=$('#dock'),resB=(dock&&!dock.hidden?dock.getBoundingClientRect().height+14:8)*dpr;
+  const resB=(dockOver(14)||8)*dpr;
   const ch=Math.min(h*0.17,92*dpr),cw=ch*0.66,y1=h-resB,y0=y1-ch,x0=12*dpr+cw*0.5,span=Math.max(3,lead*2.5),X1=w-10*dpr-cw*0.5;
   c.save();
   /* the track and the now line */
@@ -3232,7 +3233,7 @@ function prWorld(c,w,h,dpr,B,vt){
   const TR=[[15,'#7FD3FF'],[16,'#7FD3FF'],[27,'#FF7FB2'],[28,'#FF7FB2']];
   for(const [j,col] of TR){let prev=null;for(let t=vt-WL_PAST;t<=vt+WL_NEXT;t+=1/30){const Q=RB.poseAt(B,t);if(!Q||Q[j][2]<0.5){prev=null;continue}const p=P3([Q[j][0]*W,Q[j][1]*H],t);if(prev)line(prev,p,col,1.8*dpr,t<vt?0.75:0.4,t>vt?[3*dpr,4*dpr]:null);prev=p}}
   c.save();c.fillStyle='rgba(243,241,236,.55)';c.font=`700 ${Math.round(10*dpr)}px Figtree,sans-serif`;c.textAlign='right';c.textBaseline='bottom';
-  const dock=$('#dock'),resB=(dock&&!dock.hidden?dock.getBoundingClientRect().height+14:8)*dpr;
+  const resB=(dockOver(14)||8)*dpr;
   c.fillText('PAST SOLID · NEXT DASHED · KEY MOVES AMBER'+(PR.myRun&&PR.last&&PR.last.samples.length?' · YOU GREEN':''),w-10*dpr,h-resB);c.restore();
 }
 /* your live pose (camera) put on the dancer's now pose: hips on hips, same torso length */
@@ -3432,7 +3433,7 @@ function refreshFit(){
   const cf=$('#clipFit');
   if(S.hasV&&!routineOn()){
     const g=segs()[0]||{src:S.cur,s:S.cIn,e:clipEnd(),r:S.vr}, f=fitOf([g],liveGrid(),S.offset,S.ar,0);
-    cf.textContent=f&&f.all?'Beat fit for this clip: '+pct(f.all.bas)+' · hits miss by about '+Math.round(f.all.errMs)+' ms':(srcById(S.cur)&&srcById(S.cur).motion?'':'Find dance hits (Clip tab) to see how well this clip fits the beat.');
+    cf.textContent=f&&f.all?'Beat fit for this clip: '+pct(f.all.bas)+' · hits miss by about '+Math.round(f.all.errMs)+' ms':(srcById(S.cur)&&srcById(S.cur).motion?'':'Find dance hits (Clip → Dance hits) to see how well this clip fits the beat.');
   } else cf.textContent='';
   drawHitStrip(); suggestSpeed();
 }
@@ -3728,7 +3729,7 @@ function spdBeatSrc(T){const out=[];if(!T||!T.g)return out;const tot=segLen(T.g)
   const G=liveGrid();if(!G||routineOn())return out;for(const b of G.beats){const o=(b-S.offset)/S.ar;if(o<0||o>tot)continue;out.push(toSrc(T.g,o))}return out}
 function spdEnsure(n){if(!n.curve)n.curve={on:false,pts:[]};return n.curve}
 function spdPush(){const T=spdT(),n=T&&T.h;if(!n)return;spdEnsure(n);
-  if(T.mv&&n.warp){delete n.warp;delete n.warpR;$('#spdNote').textContent='This move was aligned to the beat: its speed graph replaces that alignment (Undo brings it back only by aligning again).'}
+  if(T.mv&&n.warp){delete n.warp;delete n.warpR;recMsg('This move was aligned to the beat: its speed graph replaces that alignment (Undo brings it back only by aligning again).')}
   SPD.undo.push(JSON.stringify(n.curve));if(SPD.undo.length>40)SPD.undo.shift();$('#spdUndo').disabled=false}
 function spdChanged(){SPD.ver++;knotMemo=null;if(S.playing)syncSong(true);drawHitStrip();scheduleFit();spdDraw();spdUI();
   if(routineOn()){try{updateSeqStats();RTL.tl&&RTL.tl.redraw()}catch(e){}try{autosave()}catch(e){}}}
@@ -3848,8 +3849,10 @@ function spdNudge(kind){const n=spdCur(),c=n&&n.curve,P=c&&c.pts,i=SPD.sel,p=P&&
   const lo=i>0?P[i-1].t+0.05:spdS(),hi=i<P.length-1?P[i+1].t-0.05:spdE();
   if(kind==='t-'||kind==='t+')p.t=+clamp(p.t+(kind==='t+'?1:-1)/30,lo,Math.max(lo,hi)).toFixed(4);
   else if(kind==='y-'||kind==='y+'){const r=Math.pow(2,p.y)*(kind==='y+'?1.05:1/1.05);p.y=clamp(Math.abs(r-1)<0.012?0:Math.log2(r),SPD.min,SPD.max)}
-  else if(kind==='beat'){const T=spdSnapTimes().filter(x=>x.t>=lo&&x.t<=hi);if(!T.length){$('#spdNote').textContent='No beat or hit between this point\'s neighbours.';return}
-    const b=T.reduce((a,x)=>Math.abs(x.t-p.t)<Math.abs(a.t-p.t)?x:a);p.t=+b.t.toFixed(4)}
+  else if(kind==='beat'){const T=spdSnapTimes().filter(x=>x.t>=lo&&x.t<=hi);if(!T.length){recMsg('No beat or hit between this point\'s neighbours.');return}
+    const b=T.reduce((a,x)=>Math.abs(x.t-p.t)<Math.abs(a.t-p.t)?x:a);p.t=+b.t.toFixed(4);
+    /* moving the point bends the curve, and with it where the beats land: settle onto the beat where it is now */
+    if(b.kind==='beat')for(let k=0;k<12;k++){spdAutoAll(c);knotMemo=null;const N=spdSnapTimes().filter(x=>x.kind==='beat'&&x.t>=lo&&x.t<=hi);if(!N.length)break;const q=N.reduce((a,x)=>Math.abs(x.t-p.t)<Math.abs(a.t-p.t)?x:a);if(Math.abs(q.t-p.t)<0.0004)break;p.t=+q.t.toFixed(4)}}
   spdFollow(p.t);spdAutoAll(c);spdChanged()}
 $$('[data-sp]').forEach(b=>b.addEventListener('click',()=>spdNudge(b.dataset.sp)));
 /* touch and mouse on the graph */
@@ -4179,7 +4182,7 @@ function panelIn(p,dir,from){
     else{p.style.transform='translateX(0)';if(nb)nb.style.transform=`translateX(${dir*(W+GAP)}px)`}
     setTimeout(()=>{
       clear(p); if(nb)clear(nb);
-      if(go){showTab(tabs[i+dir],false,{noAnim:true});if(navigator.vibrate)try{navigator.vibrate(8)}catch(_){}}
+      if(go){showTab(tabs[i+dir],false,{noAnim:true});shellWhat(shellPanel(),$('#'+shellPanel()).dataset.now,{isTrusted:true});if(navigator.vibrate)try{navigator.vibrate(8)}catch(_){}}
       else if(nb)nb.hidden=true;
       if(sw===S0)sw=null; col.classList.remove('swiping');
     },390);
@@ -4721,6 +4724,7 @@ function patFilterUI(){
   if(S.patFilter!=='all'&&!have.includes(S.patFilter)){S.patFilter='all'}
 }
 /* test hook: only with #debug in the address */
+/*@shell*/
 /* tests only (#debug in the address): "More options" start open so older tests can reach every control; #debug-closed keeps the real default */
 if(/debug/.test(location.hash)&&!/closed/.test(location.hash))document.querySelectorAll('details.more').forEach(d=>{d.open=true});
 /*@timeline*/

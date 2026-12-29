@@ -83,7 +83,7 @@ function drawCues(){
   const c=cueCv.getContext('2d');c.clearRect(0,0,w,h);CUE.drawn=true;
   const el=curVid(), rect=S.hasV&&el.videoWidth?RB.containRect(w,h,el.videoWidth,el.videoHeight):{x:0,y:0,w,h};
   const col=cueCols(), side0=rect.x, R=clamp(Math.max(Math.min(rect.w,rect.h)*0.05,Math.min(side0*0.22,h*0.06)),11*dpr,28*dpr), pad=R*1.7;   /* big enough to read from across the room */
-  const dock=$('#dock'), dockH=dock&&!dock.hidden?dock.getBoundingClientRect().height*dpr+10*dpr:0;
+  const dockH=dockOver(10)*dpr;
   const floor=Math.min(rect.y+rect.h,h-dockH)-R*2.2, hop=clamp(Math.min(rect.h,h)*0.42,60*dpr,260*dpr);
   const side=rect.x, inBars=side>=R*4.2;
   const xL=inBars?side/2:rect.x+pad, xR=inBars?w-side/2:rect.x+rect.w-pad;
